@@ -204,6 +204,13 @@
   body.mode-erase .draw-layer {
     cursor: cell;
   }
+  /* 橡皮擦模式下，簽名框與意見/備註手寫圖片也可以直接點擊清除 */
+  body.mode-erase .sig-box.has-img,
+  body.mode-erase .ta-hand-img {
+    cursor: cell;
+    outline: 2px dashed #f97316;
+    background: rgba(254, 215, 170, 0.25);
+  }
 
   /* 點位放大寫覆蓋感應層 */
   .pin-layer {
@@ -1668,6 +1675,26 @@
       if (penOnly && e.pointerType !== "pen") return;
       e.preventDefault();
       lastDrawPage = pageNum;
+
+      // 橡皮擦模式：檢查點擊位置是否落在簽名框或意見/備註的手寫圖片上
+      if (currentMode === "erase") {
+        const hitIds = pageNum === 1
+          ? ["p1_cust_sig", "p1_drive_sig"]
+          : ["p2_opinion", "p2_memo"];
+        for (const id of hitIds) {
+          const img = document.getElementById("img_" + id);
+          if (img && img.style.display !== "none" && img.src) {
+            const r = img.getBoundingClientRect();
+            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+              clearHandImage(id);
+              scheduleSave();
+              showToast("已擦除手寫內容");
+              return;
+            }
+          }
+        }
+      }
+
       pushHistory(pageNum);
       drawing = true;
       canvas.setPointerCapture(e.pointerId);
@@ -1743,9 +1770,30 @@
     if (!canvas) return;
     pushHistory(lastDrawPage);
     canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+
+    // 同時清除目前頁面的簽名框與「點擊手寫」圖片
+    const pageBoxIds = lastDrawPage === 1
+      ? ["p1_cust_sig", "p1_drive_sig"]
+      : ["p2_opinion", "p2_memo"];
+    pageBoxIds.forEach(id => clearHandImage(id));
+
     scheduleSave();
-    showToast(`已清除第 ${lastDrawPage} 頁手寫筆跡`);
+    showToast(`已清除第 ${lastDrawPage} 頁的所有手寫與簽名`);
   });
+
+  // 清除單一簽名或手寫圖片欄位
+  function clearHandImage(id) {
+    const img = document.getElementById("img_" + id);
+    if (!img) return;
+    img.src = "";
+    img.style.display = "none";
+    const box = img.closest(".sig-box");
+    if (box) {
+      box.classList.remove("has-img");
+      const hint = box.querySelector(".sig-hint");
+      if (hint) hint.style.display = "flex";
+    }
+  }
 
   /* ========== 點位放大寫模式 ========== */
   document.querySelectorAll(".pin-layer").forEach(layer => {
@@ -1769,9 +1817,29 @@
   /* ========== 簽名框 & 意見/備註放大手寫按鈕 ========== */
   document.querySelectorAll(".sig-box[data-sig]").forEach(box => {
     box.addEventListener("click", () => {
-      if (currentMode !== "type") return;
       const id = box.getAttribute("data-sig");
+      // 橡皮擦模式：直接點擊簽名框即可擦除
+      if (currentMode === "erase") {
+        clearHandImage(id);
+        scheduleSave();
+        showToast("已擦除簽名");
+        return;
+      }
+      if (currentMode !== "type") return;
       openHandModal({ type: "sig", id, title: id === "p1_cust_sig" ? "顧客親簽" : "試駕同意簽名" });
+    });
+  });
+
+  // 橡皮擦模式：點擊意見/備註的手寫圖片即可擦除
+  ["p2_opinion", "p2_memo"].forEach(id => {
+    const img = document.getElementById("img_" + id);
+    if (!img) return;
+    img.addEventListener("click", e => {
+      if (currentMode !== "erase") return;
+      e.stopPropagation();
+      clearHandImage(id);
+      scheduleSave();
+      showToast("已擦除手寫內容");
     });
   });
 
@@ -1907,7 +1975,16 @@
 
   document.getElementById("btnModalApply").addEventListener("click", () => {
     if (!modalTarget) return;
-    if (!modalHasStroke) { closeHandModal(); return; }
+    if (!modalHasStroke) {
+      // 如果使用者在彈窗中按下「清除重寫」後直接套用，則把該欄位的手寫圖片清掉
+      if (modalTarget.type === "sig" || modalTarget.type === "box") {
+        clearHandImage(modalTarget.id);
+        scheduleSave();
+        showToast("已清除該欄位手寫內容");
+      }
+      closeHandModal();
+      return;
+    }
     const trimmed = trimCanvas(modalCanvas);
     if (!trimmed) { closeHandModal(); return; }
     const dataUrl = trimmed.toDataURL("image/png");
@@ -1917,8 +1994,12 @@
       if (img) {
         img.src = dataUrl;
         img.style.display = "block";
-        const hint = img.parentElement.querySelector(".sig-hint");
-        if (hint) hint.style.display = "none";
+        const box = img.closest(".sig-box");
+        if (box) {
+          box.classList.add("has-img");
+          const hint = box.querySelector(".sig-hint");
+          if (hint) hint.style.display = "none";
+        }
       }
       scheduleSave();
       showToast("已套用手寫內容");
@@ -2071,8 +2152,12 @@
           if (img) {
             img.src = src;
             img.style.display = "block";
-            const hint = img.parentElement.querySelector(".sig-hint");
-            if (hint) hint.style.display = "none";
+            const box = img.closest(".sig-box");
+            if (box) {
+              box.classList.add("has-img");
+              const hint = box.querySelector(".sig-hint");
+              if (hint) hint.style.display = "none";
+            }
           }
         });
       }
@@ -2128,13 +2213,7 @@
     });
     document.querySelectorAll(".score-cell.selected").forEach(c => c.classList.remove("selected"));
     ["p1_cust_sig", "p1_drive_sig", "p2_opinion", "p2_memo"].forEach(id => {
-      const img = document.getElementById("img_" + id);
-      if (img) {
-        img.src = "";
-        img.style.display = "none";
-        const hint = img.parentElement.querySelector(".sig-hint");
-        if (hint) hint.style.display = "flex";
-      }
+      clearHandImage(id);
     });
     [1, 2].forEach(p => {
       const c = document.getElementById("drawCanvas" + p);
