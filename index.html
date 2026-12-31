@@ -120,6 +120,34 @@
     font-size: 12px; min-width: 40px; text-align: center; color: #e2e8f0;
   }
 
+  /* 收合工具列狀態 */
+  .toolbar.collapsed {
+    display: none !important;
+  }
+  .toolbar-toggle-fab {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 1050;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: rgba(30, 41, 59, 0.92);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .toolbar-toggle-fab.show {
+    display: inline-flex;
+  }
+
   /* ========== 頁面容器與縮放 ========== */
   .workspace {
     display: flex;
@@ -720,6 +748,7 @@
     }
     .no-print,
     .toolbar,
+    .toolbar-toggle-fab,
     .usage-tips,
     .modal-backdrop,
     .toast,
@@ -816,9 +845,13 @@
     <button class="tb-btn" id="btnClearDraw" title="清除目前頁面手寫筆跡">清除手寫</button>
     <button class="tb-btn primary" id="btnPrint">🖨️ 列印 / 輸出 PDF</button>
     <button class="tb-btn danger" id="btnResetAll">清空重填</button>
+    <button class="tb-btn" id="btnCollapseToolbar" title="收合上方功能表">▲ 收合</button>
     <span class="tb-status" id="saveStatus">● 就緒</span>
   </div>
 </header>
+
+<!-- 工具列收合後的懸浮展開按鈕 -->
+<button type="button" class="toolbar-toggle-fab no-print" id="btnExpandToolbar" title="展開上方功能表">▼ 展開工具列</button>
 
 <!-- ==================== 兩頁表單工作區 ==================== -->
 <main class="workspace" id="workspace">
@@ -2120,6 +2153,20 @@
   });
 
   /* ========== 初始化 ========== */
+  const toolbarEl = document.querySelector(".toolbar");
+  const btnCollapseToolbar = document.getElementById("btnCollapseToolbar");
+  const btnExpandToolbar = document.getElementById("btnExpandToolbar");
+  if (toolbarEl && btnCollapseToolbar && btnExpandToolbar) {
+    btnCollapseToolbar.addEventListener("click", () => {
+      toolbarEl.classList.add("collapsed");
+      btnExpandToolbar.classList.add("show");
+    });
+    btnExpandToolbar.addEventListener("click", () => {
+      toolbarEl.classList.remove("collapsed");
+      btnExpandToolbar.classList.remove("show");
+    });
+  }
+
   loadAll();
   fitWidth();
 })();
