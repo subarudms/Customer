@@ -2,7 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#de0039" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="SUZUKI顧客表" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <title>SUZUKI 2026Q2 顧客資料表 &amp; 購車規劃表（平板電子手寫版）</title>
 <style>
   *, *::before, *::after {
@@ -42,7 +51,7 @@
     z-index: 1000;
     background: var(--toolbar-bg);
     color: #f8fafc;
-    padding: 8px 10px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) 8px calc(10px + env(safe-area-inset-left, 0px));
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
     display: flex;
     flex-wrap: wrap;
@@ -60,8 +69,8 @@
 
   .toolbar-expand-btn {
     position: fixed;
-    top: 8px;
-    right: 10px;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
     z-index: 1001;
     background: rgba(30, 41, 59, 0.94);
     color: #f8fafc;
@@ -159,13 +168,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 66px 10px 40px;
+    padding: calc(66px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
     gap: 24px;
     transition: padding-top 0.2s ease;
   }
 
   body.tb-collapsed .workspace {
-    padding-top: 20px;
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
   }
 
   .page-slot {
@@ -239,16 +248,17 @@
 
   /* ========== 表頭 ========== */
   .form-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    position: relative;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    min-height: 38px;
     padding-bottom: 6px;
     margin-bottom: 4px;
     flex-shrink: 0;
   }
 
   .form-title {
-    grid-column: 2;
     font-size: 27px;
     font-weight: 800;
     letter-spacing: 5px;
@@ -258,11 +268,17 @@
   }
 
   .suzuki-logo {
-    grid-column: 3;
-    justify-self: end;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-54%);
     display: flex;
     align-items: center;
     gap: 6px;
+  }
+  .suzuki-logo svg {
+    flex-shrink: 0;
+    display: block;
   }
 
   /* ========== 區塊灰條與文字 ========== */
@@ -2001,6 +2017,17 @@
   zoomFit();
   loadAll();
 })();
+</script>
+
+<!-- 註冊 Service Worker（離線快取與 Android PWA 安裝條件） -->
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => {
+      console.warn('Service Worker 註冊失敗：', err);
+    });
+  });
+}
 </script>
 </body>
 </html>
