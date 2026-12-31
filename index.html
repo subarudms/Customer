@@ -1,199 +1,209 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
-<title>SUZUKI 2026Q2 顧客資料表 &amp; 購車規劃表</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SUZUKI 2026Q2 顧客資料表 &amp; 購車規劃表（平板電子手寫版）</title>
 <style>
-  /* ========== 基礎與字型設定 ========== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :root {
-    --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
-    --line-dark: #1f2937;
-    --line-mid: #4b5563;
-    --line-light: #9ca3af;
-    --bg-header: #d9e1f2;
-    --bg-header-dark: #2c4a75;
-    --bg-sub: #f3f4f6;
+    --font-main: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    --ink: #111827;
+    --border-dark: #262626;
+    --bar-bg: #b8bec6;
     --suzuki-red: #e60012;
-    --suzuki-blue: #00387d;
-    --ui-bg: #eef2f6;
-    --ui-bar: #1e293b;
-    --ui-accent: #2563eb;
+    --suzuki-blue: #003a8f;
+    --toolbar-bg: #1e293b;
     --page-w: 794px;
     --page-h: 1123px;
   }
 
-  * { box-sizing: border-box; }
-
   html, body {
     margin: 0;
     padding: 0;
-    font-family: var(--font-sans);
-    background: var(--ui-bg);
-    color: #111827;
-    -webkit-text-size-adjust: 100%;
+    height: 100%;
+    font-family: var(--font-main);
+    background: #e2e8f0;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
   }
 
-  /* ========== 頂部浮動工具列 (列印隱藏) ========== */
+  /* ========== 頂部固定工具列（可收合、鎖定大小） ========== */
   .toolbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: var(--ui-bar);
-    color: #fff;
-    padding: 8px 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-  }
-  .tb-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    background: rgba(255,255,255,0.08);
-    padding: 3px 5px;
-    border-radius: 8px;
-  }
-  .tb-btn {
-    appearance: none;
-    border: 1px solid rgba(255,255,255,0.18);
-    background: rgba(255,255,255,0.1);
-    color: #f8fafc;
-    padding: 6px 9px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    font-family: var(--font-sans);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 32px;
-    touch-action: manipulation;
-    transition: background 0.15s, border-color 0.15s;
-    white-space: nowrap;
-  }
-  .tb-btn:hover { background: rgba(255,255,255,0.2); }
-  .tb-btn.active {
-    background: var(--ui-accent);
-    border-color: #60a5fa;
-    color: #fff;
-    font-weight: 700;
-    box-shadow: 0 0 0 1px rgba(147,197,253,0.6);
-  }
-  .tb-btn.danger { background: rgba(220,38,38,0.28); border-color: rgba(248,113,113,0.5); }
-  .tb-btn.danger:hover { background: rgba(220,38,38,0.5); }
-  .tb-btn.primary { background: #16a34a; border-color: #4ade80; font-weight: 700; }
-  .tb-btn.primary:hover { background: #15803d; }
-
-  .color-dot {
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.5);
-    cursor: pointer;
-    padding: 0;
-  }
-  .color-dot.active { border-color: #facc15; transform: scale(1.15); box-shadow: 0 0 0 2px rgba(250,204,21,0.4); }
-  .size-btn {
-    width: 28px; height: 28px;
-    border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0;
-  }
-  .size-btn.active { background: var(--ui-accent); border-color: #93c5fd; }
-  .size-btn span { display: block; border-radius: 50%; background: #fff; }
-
-  .tb-status {
-    font-size: 11px;
-    color: #a7f3d0;
-    padding: 0 4px;
-    white-space: nowrap;
-  }
-  .zoom-label {
-    font-size: 12px; min-width: 40px; text-align: center; color: #e2e8f0;
-  }
-
-  /* 收合工具列狀態 */
-  .toolbar.collapsed {
-    display: none !important;
-  }
-  .toolbar-toggle-fab {
     position: fixed;
-    top: 10px;
-    right: 12px;
-    z-index: 1050;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--toolbar-bg);
+    color: #f8fafc;
+    padding: 8px 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .toolbar.collapsed {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .toolbar-expand-btn {
+    position: fixed;
+    top: 8px;
+    right: 10px;
+    z-index: 1001;
+    background: rgba(30, 41, 59, 0.94);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
     display: none;
     align-items: center;
     gap: 4px;
-    background: rgba(30, 41, 59, 0.92);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 999px;
-    padding: 7px 14px;
-    font-size: 12.5px;
-    font-weight: 600;
-    font-family: var(--font-sans);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    cursor: pointer;
-    touch-action: manipulation;
+    backdrop-filter: blur(6px);
   }
-  .toolbar-toggle-fab.show {
+
+  .toolbar-expand-btn.show {
     display: inline-flex;
   }
 
-  /* ========== 頁面容器與縮放 ========== */
+  .tb-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(255, 255, 255, 0.09);
+    padding: 3px 5px;
+    border-radius: 7px;
+  }
+
+  .tb-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .tb-btn:hover { background: rgba(255, 255, 255, 0.14); }
+  .tb-btn.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
+  .tb-btn.mode-draw.active { background: #0284c7; border-color: #38bdf8; }
+  .tb-btn.mode-spot.active { background: #7c3aed; border-color: #a78bfa; }
+  .tb-btn.mode-erase.active { background: #ea580c; border-color: #fdba74; }
+  .tb-btn.btn-print { background: #16a34a; color: #fff; font-weight: 600; }
+  .tb-btn.btn-danger { color: #fca5a5; }
+  .tb-btn.btn-collapse { background: rgba(255,255,255,0.12); color: #f8fafc; font-weight: 600; }
+
+  .color-dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    padding: 0;
+  }
+  .color-dot.active {
+    transform: scale(1.18);
+    border-color: #fff;
+    box-shadow: 0 0 0 2px #3b82f6;
+  }
+
+  .zoom-label {
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .save-status {
+    margin-left: auto;
+    font-size: 11px;
+    color: #86efac;
+    white-space: nowrap;
+  }
+
+  /* ========== 工作區與 A4 頁面（獨立捲動容器） ========== */
   .workspace {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 16px 8px 40px;
-    gap: 20px;
-    overflow-x: auto;
+    padding: 66px 10px 40px;
+    gap: 24px;
+    transition: padding-top 0.2s ease;
   }
-  .page-scaler {
-    position: relative;
-    /* 寬高由 JS 依縮放比動態設定，確保捲動範圍正確 */
-    flex-shrink: 0;
-  }
-  .page-scaler.hidden-page { display: none !important; }
 
-  /* ========== A4 頁面本體 (794 x 1123 邏輯座標) ========== */
-  .a4-page {
+  body.tb-collapsed .workspace {
+    padding-top: 20px;
+  }
+
+  .page-slot {
     position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  .page-slot.hidden-page { display: none; }
+
+  .a4-page {
     width: var(--page-w);
     height: var(--page-h);
     background: #ffffff;
-    box-shadow: 0 6px 24px rgba(15,23,42,0.18);
+    position: relative;
     transform-origin: top left;
-    padding: 20px 26px 18px;
+    padding: 20px 26px 16px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-  }
-  .a4-page.mode-draw-border {
-    box-shadow: 0 0 0 4px #3b82f6, 0 6px 24px rgba(59,130,246,0.3);
-  }
-  .a4-page.mode-pin-border {
-    box-shadow: 0 0 0 4px #f59e0b, 0 6px 24px rgba(245,158,11,0.3);
-    cursor: crosshair;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #111;
   }
 
-  /* 自由手寫層 Canvas */
+  body.mode-draw .page-slot { box-shadow: 0 0 0 3px #0ea5e9, 0 8px 28px rgba(2, 132, 199, 0.25); }
+  body.mode-spot .page-slot { box-shadow: 0 0 0 3px #8b5cf6, 0 8px 28px rgba(124, 58, 237, 0.25); }
+  body.mode-erase .page-slot { box-shadow: 0 0 0 3px #f97316, 0 8px 28px rgba(234, 88, 12, 0.25); }
+
   .draw-layer {
     position: absolute;
     inset: 0;
-    width: 794px;
-    height: 1123px;
+    width: 100%;
+    height: 100%;
     z-index: 40;
     pointer-events: none;
-    touch-action: auto;
   }
   body.mode-draw .draw-layer,
   body.mode-erase .draw-layer {
@@ -201,124 +211,175 @@
     touch-action: none;
     cursor: crosshair;
   }
-  body.mode-erase .draw-layer {
+  body.mode-spot .draw-layer {
+    pointer-events: auto;
+    touch-action: manipulation;
     cursor: cell;
-  }
-  /* 橡皮擦模式下，簽名框與意見/備註手寫圖片也可以直接點擊清除 */
-  body.mode-erase .sig-box.has-img,
-  body.mode-erase .ta-hand-img {
-    cursor: cell;
-    outline: 2px dashed #f97316;
-    background: rgba(254, 215, 170, 0.25);
   }
 
-  /* 點位放大寫覆蓋感應層 */
-  .pin-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 45;
+  .stamp-hint {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92);
+    color: #fff;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    z-index: 999;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     display: none;
-    cursor: crosshair;
+    white-space: nowrap;
   }
-  body.mode-pin .pin-layer {
-    display: block;
+  body.mode-draw .stamp-hint.hint-draw,
+  body.mode-spot .stamp-hint.hint-spot,
+  body.mode-erase .stamp-hint.hint-erase { display: block; }
+
+  /* ========== 表頭 ========== */
+  .form-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
   }
 
-  /* ========== 表格表頭與品牌標誌 ========== */
-  .form-header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 0 8px;
-    margin-bottom: 4px;
-  }
   .form-title {
-    font-size: 26px;
+    grid-column: 2;
+    font-size: 27px;
     font-weight: 800;
-    letter-spacing: 8px;
-    color: #0f172a;
-    line-height: 1.1;
+    letter-spacing: 5px;
+    color: #111;
+    margin: 0;
     text-align: center;
   }
-  .brand-logo {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
+
+  .suzuki-logo {
+    grid-column: 3;
+    justify-self: end;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
   }
 
-  /* 區塊標題條 */
-  .sec-bar {
-    background: #c5c5c5;
-    color: #111827;
-    font-size: 14px;
+  /* ========== 區塊灰條與文字 ========== */
+  .section-bar {
+    background: var(--bar-bg);
+    color: #111;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: 6px;
-    padding: 4px 10px;
-    border: 1px solid var(--line-dark);
+    padding: 3px 0;
+    text-align: center;
+    border: 1px solid var(--border-dark);
     border-bottom: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .sec-bar.light {
-    background: #c5c5c5;
-    color: #0f172a;
-    border-color: var(--line-dark);
+    flex-shrink: 0;
   }
 
-  /* 正式表格基礎樣式 */
-  table.ft {
+  .section-note {
+    font-size: 10.5px;
+    line-height: 1.42;
+    color: #111;
+    padding: 5px 7px;
+    border: 1px solid var(--border-dark);
+    border-bottom: none;
+    background: #fff;
+  }
+
+  .notice-u {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ========== 正式表格樣式 ========== */
+  .ft {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    border: 1px solid var(--line-dark);
-    font-size: 11.5px;
-    background: #fff;
+    border: 1px solid var(--border-dark);
   }
-  table.ft td,
-  table.ft th {
-    border: 1px solid var(--line-dark);
-    padding: 4px 6px;
+  .ft td, .ft th {
+    border: 1px solid var(--border-dark);
+    padding: 3px 6px;
     vertical-align: middle;
     word-break: break-word;
   }
-  table.ft th {
-    background: #eef2f6;
-    font-weight: 700;
-    text-align: center;
-  }
+
   .lbl {
-    background: #f8fafc;
-    font-weight: 700;
+    background: #fff;
+    font-weight: 500;
     text-align: center;
-    color: #111827;
-    white-space: nowrap;
-  }
-  .notice-txt {
-    font-size: 10.5px;
-    line-height: 1.45;
-    color: #1f2937;
-  }
-  .bold-txt {
-    font-weight: 700;
+    font-size: 12.5px;
+    color: #111;
   }
 
-  /* 自訂 SVG 核取方塊 */
+  /* ========== 輸入元件 ========== */
+  .inp {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #0f172a;
+    padding: 2px 3px;
+    outline: none;
+  }
+  .inp:focus { background: #eff6ff; }
+
+  .inp-line {
+    border: none;
+    border-bottom: 1px solid #222;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: #0f172a;
+    padding: 0 3px 1px;
+    outline: none;
+    text-align: center;
+  }
+  .inp-line:focus { background: #eff6ff; border-bottom-color: #2563eb; }
+
+  .ta {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #0f172a;
+    resize: none;
+    outline: none;
+    padding: 3px 4px;
+  }
+  .ta:focus { background: #eff6ff; }
+
+  .print-mirror {
+    display: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 3px 4px;
+    color: #0f172a;
+  }
+
+  /* ========== 自訂核取方塊 ========== */
   .chk {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    margin-right: 7px;
+    gap: 2.5px;
     cursor: pointer;
     user-select: none;
+    margin-right: 6px;
     font-size: 11.5px;
     line-height: 1.3;
     vertical-align: middle;
+    white-space: nowrap;
   }
   .chk input[type="checkbox"] {
     position: absolute;
@@ -328,144 +389,88 @@
     pointer-events: none;
   }
   .chk-box {
-    width: 12.5px;
-    height: 12.5px;
-    border: 1.3px solid #1f2937;
+    width: 12px;
+    height: 12px;
+    border: 1.2px solid #222;
     background: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: 1px;
   }
   .chk-box svg {
     width: 10px;
     height: 10px;
-    fill: none;
-    stroke: #00387d;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
     display: none;
   }
-  .chk input[type="checkbox"]:checked + .chk-box {
-    border-color: #00387d;
-    background: #eff6ff;
-  }
-  .chk input[type="checkbox"]:checked + .chk-box svg {
-    display: block;
-  }
+  .chk input:checked + .chk-box svg { display: block; }
+  .chk input:checked + .chk-box { border-color: #003a8f; }
 
-  /* 單行底線輸入框 */
-  .inp {
-    border: none;
-    border-bottom: 1px solid #6b7280;
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 12px;
-    color: #0f172a;
-    padding: 1px 3px;
-    outline: none;
-  }
-  .inp:focus {
-    background: rgba(219,234,254,0.45);
-    border-bottom-color: #2563eb;
-  }
-
-  /* 雙層堆疊地址排版 */
-  .addr-layout {
-    display: flex;
+  /* ========== 雙層地址欄 ========== */
+  .addr-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.6fr 1.1fr 0.7fr 1.2fr 0.45fr 0.6fr 0.35fr 0.6fr 0.35fr 0.6fr 0.35fr 0.6fr 0.35fr 0.65fr 0.4fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 4px;
+    gap: 2px 1px;
+    font-size: 11.5px;
     width: 100%;
-    padding: 2px 4px;
+    padding: 2px 0;
   }
-  .addr-stack-lbl {
-    display: inline-flex;
+  .stack-lbl {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     line-height: 1.35;
     font-size: 11px;
-    color: #111827;
-    white-space: nowrap;
   }
-  .addr-single-lbl {
-    font-size: 11px;
-    color: #111827;
-    white-space: nowrap;
-  }
-  .addr-inp {
-    border: none;
-    border-bottom: 1px solid transparent;
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 12px;
-    text-align: center;
-    padding: 2px 1px;
-    outline: none;
-    min-width: 18px;
-  }
-  .addr-inp:focus {
-    background: rgba(219,234,254,0.45);
-    border-bottom-color: #2563eb;
-  }
-  .inp-full {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    color: #0f172a;
-    padding: 2px 4px;
-    outline: none;
-  }
-  .inp-full:focus { background: rgba(219,234,254,0.4); }
-  .inp-addr {
-    border: none;
-    border-bottom: 1px solid #6b7280;
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 11.5px;
-    text-align: center;
-    padding: 0 2px;
-    outline: none;
-  }
-  .inp-addr:focus { background: rgba(219,234,254,0.45); }
 
-  /* 多行輸入 + 列印鏡像 */
-  .ta-wrap {
+  /* ========== 姓名/顧客親簽 合併框 ========== */
+  .sig-box {
     position: relative;
     width: 100%;
     height: 100%;
-    min-height: 62px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
-  .ta-wrap textarea {
-    width: 100%;
-    height: 100%;
-    min-height: 60px;
-    border: none;
-    resize: none;
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 12.5px;
-    line-height: 1.45;
-    padding: 2px 4px;
-    outline: none;
-    color: #0f172a;
+  .sig-box:hover { background: #f8fafc; }
+  .sig-box img.sig-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
   }
-  .ta-wrap textarea:focus { background: rgba(219,234,254,0.3); }
-  .ta-print-mirror {
-    display: none;
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-size: 12.5px;
-    line-height: 1.45;
-    padding: 2px 4px;
-    color: #0f172a;
+  .sig-watermark {
+    font-size: 17px;
+    font-weight: 700;
+    color: #d1d5db;
+    letter-spacing: 3px;
+    pointer-events: none;
+    user-select: none;
   }
-  .ta-hand-img {
+  .sig-box.has-sig .sig-watermark { display: none; }
+
+  /* 意見/備註 內嵌手寫按鈕與圖片 */
+  .inline-hw-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 12;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1e40af;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .inline-hw-btn:hover { background: #dbeafe; }
+
+  .hw-overlay-img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -475,58 +480,23 @@
     z-index: 5;
   }
 
-  /* 簽名框 & 放大手寫觸發按鈕 */
-  .sig-box {
-    position: relative;
-    width: 100%;
-    height: 54px;
-    background: rgba(248,250,252,0.7);
-    cursor: pointer;
-    display: flex;
+  /* ========== 動態體驗：左側駕照虛線框 + 右側簽名紀錄 ========== */
+  .dyn-box {
+    border: 1px solid var(--border-dark);
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 14px;
     align-items: center;
-    justify-content: center;
-    overflow: hidden;
   }
-  .sig-box:hover { background: rgba(219,234,254,0.35); }
-  .sig-box img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    position: relative;
-    z-index: 2;
-  }
-  .sig-hint {
-    font-size: 10px;
-    color: #9ca3af;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-  }
-  .inline-hand-btn {
-    position: absolute;
-    right: 4px;
-    top: 3px;
-    z-index: 10;
-    background: rgba(37,99,235,0.1);
-    border: 1px solid rgba(37,99,235,0.35);
-    color: #1d4ed8;
-    border-radius: 4px;
-    font-size: 10px;
-    padding: 1px 5px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-  }
-  .inline-hand-btn:hover { background: rgba(37,99,235,0.2); }
 
-  /* 駕照影本黏貼框 */
   .license-box {
     position: relative;
     width: 100%;
-    height: 138px;
-    border: 1.5px dashed #4b5563;
-    border-radius: 4px;
-    background: #fafafa;
+    height: 196px;
+    border: 2.2px dashed #111;
+    border-radius: 34px;
+    background: #fff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -534,94 +504,137 @@
     cursor: pointer;
     overflow: hidden;
   }
-  .license-box:hover { background: #f0f9ff; border-color: #2563eb; }
-  .license-placeholder {
-    text-align: center;
-    color: #6b7280;
-    font-size: 12px;
-    pointer-events: none;
-  }
-  .license-placeholder small { display: block; font-size: 10px; color: #9ca3af; margin-top: 3px; }
-  .license-img {
+  .license-box:hover { background: #f0f9ff; border-color: #0284c7; }
+  .license-box img {
     max-width: 96%;
     max-height: 96%;
     object-fit: contain;
-    transition: transform 0.2s;
+    transition: transform 0.2s ease;
   }
-  .license-tools {
+  .license-placeholder {
+    text-align: center;
+    color: #6b7280;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    pointer-events: none;
+  }
+  .license-box.has-img .license-placeholder { display: none; }
+  .license-actions {
     position: absolute;
-    top: 4px; right: 4px;
-    display: flex; gap: 3px;
+    top: 8px;
+    right: 14px;
+    display: none;
+    gap: 4px;
     z-index: 12;
   }
-  .mini-tool-btn {
-    background: rgba(15,23,42,0.75);
-    color: #fff;
-    border: none;
+  .license-box.has-img .license-actions { display: flex; }
+  .lic-btn {
+    border: 1px solid #cbd5e1;
+    background: rgba(255,255,255,0.92);
+    color: #1e293b;
+    font-size: 10.5px;
+    padding: 2px 6px;
     border-radius: 4px;
-    font-size: 10px;
-    padding: 3px 6px;
     cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
   }
 
-  /* 評分圈選格 (5 4 3 2 1) */
-  .score-cell {
+  .dyn-right {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-right: 6px;
+    font-size: 12.5px;
+  }
+  .dyn-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .dyn-lbl {
+    width: 72px;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #111;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ========== 試乘回饋 評分 ========== */
+  .rating-cell {
     text-align: center;
     cursor: pointer;
     user-select: none;
+    padding: 3px 0 !important;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111;
+  }
+  .rating-num {
     position: relative;
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 4px 2px !important;
-    height: 28px;
-  }
-  .score-cell:hover { background: rgba(254,226,226,0.4); }
-  .score-num { position: relative; z-index: 2; }
-  .score-oval {
-    position: absolute;
-    inset: 1px 6px;
-    width: calc(100% - 12px);
-    height: calc(100% - 2px);
-    pointer-events: none;
-    display: none;
-    z-index: 3;
-  }
-  .score-cell.selected .score-oval { display: block; }
-  .score-cell.selected .score-num { color: #dc2626; font-weight: 800; }
-
-  /* 頁尾版本標示 */
-  .page-footer {
-    margin-top: auto;
-    display: flex;
-    justify-content: flex-end;
+    display: inline-flex;
     align-items: center;
-    font-size: 10px;
-    color: #6b7280;
-    padding-top: 3px;
-    letter-spacing: 0.5px;
+    justify-content: center;
+    width: 28px;
+    height: 22px;
   }
+  .rating-circle-svg {
+    position: absolute;
+    inset: -3px -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 6px);
+    display: none;
+    pointer-events: none;
+  }
+  .rating-cell.selected .rating-circle-svg { display: block; }
+  .rating-cell.selected .rating-num { color: #dc2626; font-weight: 800; }
 
-  /* 體驗路線 SVG 外框 */
+  /* ========== 體驗路線圖 ========== */
   .route-wrap {
-    border: 1px solid var(--line-dark);
     margin-top: 6px;
+    border: 1px solid var(--border-dark);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
   }
   .route-title {
-    background: #d9d9d9;
+    background: var(--bar-bg);
     text-align: center;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 13px;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     padding: 3px 0;
-    border-bottom: 1px solid var(--line-dark);
-    color: #111827;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .route-svg-box {
+    flex: 1;
+    background: #FFF3CC;
+    display: flex;
+  }
+  .route-svg-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
-  /* ========== 放大手寫/簽名彈出視窗 ========== */
+  /* ========== 頁尾版次 ========== */
+  .page-footer {
+    margin-top: auto;
+    padding-top: 3px;
+    text-align: right;
+    font-size: 10px;
+    color: #737373;
+    flex-shrink: 0;
+  }
+
+  /* ========== 放大手寫 / 簽名彈窗 ========== */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15,23,42,0.65);
+    background: rgba(15, 23, 42, 0.65);
     z-index: 2000;
     display: none;
     align-items: center;
@@ -629,116 +642,70 @@
     padding: 12px;
   }
   .modal-backdrop.open { display: flex; }
+
   .modal-card {
     background: #fff;
     border-radius: 12px;
-    width: min(740px, 96vw);
-    max-height: 94vh;
+    width: min(92vw, 760px);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
     overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   }
-  .modal-head {
+  .modal-header {
     background: #1e293b;
     color: #fff;
     padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 15px;
     font-weight: 700;
+    font-size: 14px;
   }
-  .modal-tools {
+  .modal-body {
+    padding: 12px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
+    flex-direction: column;
+    gap: 10px;
     background: #f1f5f9;
-    border-bottom: 1px solid #cbd5e1;
-    font-size: 12.5px;
   }
-  .modal-canvas-wrap {
+  .pad-canvas-wrap {
     position: relative;
-    background: #fff;
-    background-image:
-      linear-gradient(to right, rgba(203,213,225,0.35) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(203,213,225,0.35) 1px, transparent 1px);
-    background-size: 32px 32px;
     width: 100%;
-    height: min(320px, 52vh);
+    height: 280px;
+    background: #fff;
+    border: 2px dashed #94a3b8;
+    border-radius: 8px;
+    overflow: hidden;
     touch-action: none;
   }
-  .modal-canvas-wrap canvas {
+  .pad-canvas-wrap canvas {
     width: 100%;
     height: 100%;
     display: block;
-    cursor: crosshair;
     touch-action: none;
+    cursor: crosshair;
   }
-  .modal-foot {
-    padding: 10px 14px;
+  .modal-tools {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
   }
   .m-btn {
     border: 1px solid #cbd5e1;
     background: #fff;
-    color: #0f172a;
-    padding: 8px 16px;
+    color: #1e293b;
+    padding: 7px 14px;
     border-radius: 7px;
-    font-size: 13.5px;
-    font-family: var(--font-sans);
+    font-family: inherit;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
   }
-  .m-btn.primary { background: #2563eb; border-color: #1d4ed8; color: #fff; }
-  .m-btn.danger { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
-
-  /* 自訂確認對話框 */
-  .confirm-box {
-    width: min(380px, 92vw);
-    padding: 18px;
-    text-align: center;
-  }
-  .confirm-box h3 { margin: 0 0 8px; font-size: 17px; }
-  .confirm-box p { margin: 0 0 16px; font-size: 13px; color: #475569; line-height: 1.5; }
-
-  /* 底部使用提示 (不列印) */
-  .usage-tips {
-    max-width: 794px;
-    margin: 0 auto 30px;
-    padding: 12px 16px;
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 12px;
-    color: #334155;
-    line-height: 1.6;
-  }
-  .usage-tips b { color: #0f172a; }
-
-  /* 浮動提示 Toast */
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15,23,42,0.9);
-    color: #fff;
-    padding: 8px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    z-index: 3000;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
-  }
-  .toast.show { opacity: 1; }
+  .m-btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .m-btn.danger { color: #dc2626; border-color: #fca5a5; }
 
   /* ========== 精準 A4 列印樣式 ========== */
   @page {
@@ -748,1506 +715,1291 @@
   @media print {
     html, body {
       background: #fff !important;
+      width: 210mm !important;
+      height: auto !important;
+      overflow: visible !important;
       margin: 0 !important;
       padding: 0 !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
-    .no-print,
-    .toolbar,
-    .toolbar-toggle-fab,
-    .usage-tips,
-    .modal-backdrop,
-    .toast,
-    .inline-hand-btn,
-    .license-tools,
-    .sig-hint,
-    .license-placeholder,
-    .pin-layer {
+    .toolbar, .toolbar-expand-btn, .stamp-hint, .modal-backdrop, .inline-hw-btn, .license-actions {
       display: none !important;
     }
     .workspace {
+      position: static !important;
+      overflow: visible !important;
       display: block !important;
       padding: 0 !important;
       margin: 0 !important;
-      gap: 0 !important;
-      overflow: visible !important;
     }
-    .page-scaler {
+    .page-slot, .page-slot.hidden-page {
       display: block !important;
       width: 210mm !important;
       height: 297mm !important;
       margin: 0 !important;
       padding: 0 !important;
+      box-shadow: none !important;
       page-break-after: always;
       break-after: page;
-      overflow: hidden;
+      overflow: hidden !important;
     }
-    .page-scaler:last-child {
+    .page-slot:last-of-type {
       page-break-after: auto;
       break-after: auto;
     }
     .a4-page {
       transform: none !important;
-      box-shadow: none !important;
       width: 210mm !important;
       height: 297mm !important;
-      margin: 0 !important;
-      padding: 6mm 7mm 5mm !important;
+      padding: 5.3mm 6.9mm 4.2mm !important;
     }
-    .draw-layer {
-      width: 210mm !important;
-      height: 297mm !important;
-    }
-    .inp::placeholder, .inp-full::placeholder, textarea::placeholder { color: transparent !important; }
-    .ta-wrap textarea { display: none !important; }
-    .ta-print-mirror { display: block !important; }
-    .sig-box { background: transparent !important; }
-    .license-box { background: transparent !important; border-color: #374151 !important; }
+    .ta { display: none !important; }
+    .print-mirror { display: block !important; }
+    .draw-layer { pointer-events: none !important; }
   }
 </style>
 </head>
 <body class="mode-type">
 
-<!-- ==================== 頂部工具列 (列印自動隱藏) ==================== -->
-<header class="toolbar no-print">
-  <!-- 頁面切換 -->
+<!-- 右上角展開按鈕（收合時顯示，鎖定大小） -->
+<button type="button" class="toolbar-expand-btn" id="btnExpandTb">▼ 展開工具列</button>
+
+<!-- 頂部固定工具列（可收合、鎖定大小） -->
+<header class="toolbar" id="toolbar">
   <div class="tb-group">
-    <button class="tb-btn active" data-view="all">全部顯示</button>
-    <button class="tb-btn" data-view="1">第 1 頁</button>
-    <button class="tb-btn" data-view="2">第 2 頁</button>
+    <button class="tb-btn active" data-view="all">全部</button>
+    <button class="tb-btn" data-view="1">第1頁</button>
+    <button class="tb-btn" data-view="2">第2頁</button>
   </div>
 
-  <!-- 縮放控制 -->
   <div class="tb-group">
-    <button class="tb-btn" id="btnFit">適應寬度</button>
+    <button class="tb-btn" id="btnZoomFit">適寬</button>
     <button class="tb-btn" id="btnZoomOut">－</button>
     <span class="zoom-label" id="zoomLabel">100%</span>
     <button class="tb-btn" id="btnZoomIn">＋</button>
   </div>
 
-  <!-- 操作模式 -->
   <div class="tb-group">
     <button class="tb-btn active" data-mode="type">⌨️ 打字點選</button>
-    <button class="tb-btn" data-mode="draw">✍️ 全頁手寫</button>
-    <button class="tb-btn" data-mode="pin">📍 點位放大寫</button>
-    <button class="tb-btn" data-mode="erase">🧽 橡皮擦</button>
+    <button class="tb-btn mode-draw" data-mode="draw">✍️ 全頁手寫</button>
+    <button class="tb-btn mode-spot" data-mode="spot">📍 點位放大寫</button>
+    <button class="tb-btn mode-erase" data-mode="erase">🧽 橡皮擦</button>
   </div>
 
-  <!-- 筆具設定 -->
   <div class="tb-group">
-    <button class="color-dot active" data-color="#111827" style="background:#111827;" title="黑色"></button>
-    <button class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8;" title="藍色"></button>
-    <button class="color-dot" data-color="#dc2626" style="background:#dc2626;" title="紅色"></button>
-    <button class="size-btn" data-size="1.8" title="細筆"><span style="width:4px;height:4px;"></span></button>
-    <button class="size-btn active" data-size="3.2" title="中筆"><span style="width:7px;height:7px;"></span></button>
-    <button class="size-btn" data-size="6.0" title="粗筆"><span style="width:11px;height:11px;"></span></button>
-    <button class="tb-btn" id="btnPenOnly" title="啟用後僅限觸控筆手寫，手掌誤觸不會畫出線條">🖊️ 僅觸控筆</button>
+    <button class="color-dot active" data-color="#111827" style="background:#111827" title="黑色"></button>
+    <button class="color-dot" data-color="#1D4ED8" style="background:#1D4ED8" title="藍色"></button>
+    <button class="color-dot" data-color="#DC2626" style="background:#DC2626" title="紅色"></button>
+    <button class="tb-btn size-btn" data-size="1.8">細</button>
+    <button class="tb-btn size-btn active" data-size="3.2">中</button>
+    <button class="tb-btn size-btn" data-size="6">粗</button>
   </div>
 
-  <!-- 復原與檔案操作 -->
   <div class="tb-group">
-    <button class="tb-btn" id="btnUndo" title="復原上一筆">↩ 復原</button>
-    <button class="tb-btn" id="btnRedo" title="重做">↪ 重做</button>
-    <button class="tb-btn" id="btnClearDraw" title="清除目前頁面手寫筆跡">清除手寫</button>
-    <button class="tb-btn primary" id="btnPrint">🖨️ 列印 / 輸出 PDF</button>
-    <button class="tb-btn danger" id="btnResetAll">清空重填</button>
-    <button class="tb-btn" id="btnCollapseToolbar" title="收合上方功能表">▲ 收合</button>
-    <span class="tb-status" id="saveStatus">● 就緒</span>
+    <button class="tb-btn" id="btnPenOnly">✒️ 僅觸控筆</button>
+    <button class="tb-btn" id="btnUndo">↩ 復原</button>
+    <button class="tb-btn" id="btnRedo">↪ 重做</button>
+    <button class="tb-btn" id="btnClearDraw">清除手寫</button>
   </div>
+
+  <div class="tb-group">
+    <button class="tb-btn btn-print" id="btnPrint">🖨️ 列印/PDF</button>
+    <button class="tb-btn btn-danger" id="btnResetAll">清空重填</button>
+    <button class="tb-btn btn-collapse" id="btnCollapseTb">▲ 收合</button>
+  </div>
+
+  <span class="save-status" id="saveStatus">已就緒</span>
 </header>
 
-<!-- 工具列收合後的懸浮展開按鈕 -->
-<button type="button" class="toolbar-toggle-fab no-print" id="btnExpandToolbar" title="展開上方功能表">▼ 展開工具列</button>
+<div class="stamp-hint hint-draw">✍️ 全頁手寫模式：可直接在表格任何位置書寫</div>
+<div class="stamp-hint hint-spot">📍 點位放大寫模式：點一下表格空白處彈出放大手寫框並貼回原處</div>
+<div class="stamp-hint hint-erase">🧽 橡皮擦模式：拖曳擦除筆跡，或點擊已簽名／手寫欄位直接清除</div>
 
-<!-- ==================== 兩頁表單工作區 ==================== -->
+<!-- ==================== 工作區 ==================== -->
 <main class="workspace" id="workspace">
 
   <!-- ==================== 第 1 頁：顧客資料表 ==================== -->
-  <div class="page-scaler" id="scaler1" data-page="1">
-    <section class="a4-page" id="page1" data-page="1">
-      <!-- 表頭 -->
+  <div class="page-slot" id="slot-1" data-page="1">
+    <section class="a4-page" id="page-1" data-page="1">
       <div class="form-header">
-        <div class="form-title">顧客資料表</div>
-        <div class="brand-logo" aria-label="SUZUKI">
-          <svg width="32" height="30" viewBox="0 0 100 94" xmlns="http://www.w3.org/2000/svg">
-            <path d="M51 3 L93 30 L70 46 L94 61 L49 91 L7 64 L30 48 L6 33 Z M49 23 L31 35 L68 58 L50 70 L68 70 L68 70" fill="none"/>
-            <path d="M50 4 L90 29 L67 45 L39 27 L27 35 L66 60 L90 60 L50 89 L10 64 L33 48 L61 66 L73 58 L34 33 L10 33 Z" fill="#e60012"/>
+        <h1 class="form-title">顧 客 資 料 表</h1>
+        <div class="suzuki-logo">
+          <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 0 L86 24.5 C78 29 68 29.5 60 25 L41 13.5 L35.5 17.5 L98 59.5 C86 67 74 73 61 77.5 L38 62 L32 66.5 L68 90.5 L50 100 L2 68.5 C12 61.5 24 58.5 37 61 L59 75.5 L65 71 L2 29.5 C14 22 28 14.5 50 0 Z" fill="#e3002b"/>
           </svg>
-          <span style="font-size:24px;font-weight:900;letter-spacing:1.5px;color:#00387d;font-family:Arial,Helvetica,sans-serif;">SUZUKI</span>
+          <span style="font-size:25px;font-weight:900;color:#003a8f;letter-spacing:1.2px;font-style:italic;line-height:1;">SUZUKI</span>
         </div>
       </div>
 
-      <!-- 區塊一：基本資料 -->
-      <div class="sec-bar">基本資料</div>
-      <table class="ft">
+      <!-- 基本資料 -->
+      <div class="section-bar">基本資料</div>
+      <div class="section-note">
+        請您協助填寫資料表格，並請您提供寶貴的意見，讓我們能改善並提高顧客滿意度。<span class="notice-u">當您同意填寫顧客資料表，即表示您同意SUZUKI(</span>包括所屬經銷商及金鈴汽車(股)公司，以下同)對於您所提供之個人資料，基於提供服務之目的，進行蒐集、處理、保存、傳遞及使用該等資料進行分析。截至您主動請求SUZUKI刪除、停止處理或利用其個人資料為止。
+        <div style="margin-top:4px;font-weight:700;">
+          <label class="chk">
+            <input type="checkbox" data-field="p1_agree_privacy">
+            <span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>已了解以上權益說明，並同意提供個人資料以利更精確的服務建議。</span>
+          </label>
+        </div>
+      </div>
+
+      <table class="ft" style="margin-bottom:8px;">
         <colgroup>
-          <col style="width:12%;">
-          <col style="width:32%;">
-          <col style="width:10%;">
-          <col style="width:46%;">
+          <col style="width:12.5%;">
+          <col style="width:31.5%;">
+          <col style="width:11.5%;">
+          <col style="width:44.5%;">
         </colgroup>
         <tr>
-          <td colspan="4" style="padding:5px 8px;">
-            <div class="notice-txt">
-              請您協助填寫資料表格，並請您提供寶貴的意見，讓我們能改善並提高顧客滿意度。<b style="text-decoration:underline;text-underline-offset:2px;">當您同意填寫顧客資料表，即表示您同意SUZUKI(</b>包括所屬經銷商及金鈴汽車(股)公司，以下同)對於您所提供之個人資料，基於提供服務之目的，進行蒐集、處理、保存、傳遞及使用該等資料進行分析。截至您主動請求SUZUKI刪除、停止處理或利用其個人資料為止。
+          <td class="lbl" style="letter-spacing:10px;padding-left:14px;">姓名</td>
+          <td style="padding:1px;height:38px;">
+            <div class="sig-box" data-sig="p1_customer_sig" data-title="顧客親簽">
+              <img class="sig-img" alt="顧客親簽" style="display:none;">
+              <span class="sig-watermark">顧客親簽</span>
             </div>
-            <div style="margin-top:6px;">
-              <label class="chk bold-txt" style="font-size:12px;">
-                <input type="checkbox" data-field="p1_agree_privacy">
-                <span class="chk-box" style="width:14px;height:14px;"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>
-                已了解以上權益說明，並同意提供個人資料以利更精確的服務建議。
-              </label>
-            </div>
+          </td>
+          <td class="lbl">教育程度</td>
+          <td style="padding:4px 5px;">
+            <label class="chk"><input type="checkbox" data-field="p1_edu_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>研究所(以上)</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_edu_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>大學(專科)</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_edu_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>高中</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_edu_4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>國中(小)</span></label>
+            <label class="chk" style="margin-right:0;"><input type="checkbox" data-field="p1_edu_5"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>其他</span></label>
           </td>
         </tr>
         <tr>
-          <td class="lbl" style="height:40px;letter-spacing:8px;padding-left:14px;">姓名</td>
-          <td style="padding:0;position:relative;">
-            <div class="sig-box" data-sig="p1_cust_sig" style="height:38px;background:transparent;">
-              <span class="sig-hint" style="font-size:15px;font-weight:700;letter-spacing:3px;color:#d1d5db;">顧客親簽</span>
-              <img id="img_p1_cust_sig" style="display:none;" alt="顧客親簽">
-            </div>
-          </td>
-          <td class="lbl" style="padding:2px;">教育程度</td>
-          <td style="padding:4px 6px;">
-            <label class="chk" style="margin-right:4px;font-size:10.5px;"><input type="checkbox" data-field="p1_edu_1"><span class="chk-box" style="width:11px;height:11px;"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>研究所(以上)</label>
-            <label class="chk" style="margin-right:4px;font-size:10.5px;"><input type="checkbox" data-field="p1_edu_2"><span class="chk-box" style="width:11px;height:11px;"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>大學(專科)</label>
-            <label class="chk" style="margin-right:4px;font-size:10.5px;"><input type="checkbox" data-field="p1_edu_3"><span class="chk-box" style="width:11px;height:11px;"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>高中</label>
-            <label class="chk" style="margin-right:4px;font-size:10.5px;"><input type="checkbox" data-field="p1_edu_4"><span class="chk-box" style="width:11px;height:11px;"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>國中(小)</label>
-            <label class="chk" style="margin-right:0;font-size:10.5px;"><input type="checkbox" data-field="p1_edu_5"><span class="chk-box" style="width:11px;height:11px;"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>其他</label>
-          </td>
-        </tr>
-        <tr>
-          <td class="lbl" style="height:36px;letter-spacing:8px;padding-left:14px;">電話</td>
-          <td><input type="tel" class="inp-full" data-field="p1_phone"></td>
+          <td class="lbl" style="letter-spacing:10px;padding-left:14px;">電話</td>
+          <td><input type="tel" class="inp" data-field="p1_phone"></td>
           <td class="lbl">E-mail</td>
-          <td style="position:relative;padding-right:4px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-              <input type="email" class="inp-full" data-field="p1_email" style="flex:1;min-width:0;">
-              <span style="font-size:9px;color:#6b7280;white-space:nowrap;align-self:flex-end;margin-left:4px;">(抽獎或優惠活動將以此通知)</span>
-            </div>
+          <td style="position:relative;padding-right:126px;">
+            <input type="email" class="inp" data-field="p1_email">
+            <span style="position:absolute;right:6px;bottom:3px;font-size:8.5px;color:#6b7280;pointer-events:none;">(抽獎或優惠活動將以此通知)</span>
           </td>
         </tr>
         <tr>
-          <td class="lbl" style="height:48px;letter-spacing:8px;padding-left:14px;">地址</td>
+          <td class="lbl" style="letter-spacing:10px;padding-left:14px;">地址</td>
           <td colspan="3" style="padding:3px 6px;">
-            <div class="addr-layout">
-              <input type="text" class="addr-inp" style="width:52px;" data-field="p1_addr_city">
-              <span class="addr-stack-lbl"><span>縣</span><span>市</span></span>
-              <input type="text" class="addr-inp" style="width:56px;" data-field="p1_addr_dist">
-              <span class="addr-stack-lbl"><span>鄉/鎮</span><span>市/區</span></span>
-              <input type="text" class="addr-inp" style="width:68px;" data-field="p1_addr_road">
-              <span class="addr-stack-lbl"><span>路</span><span>街</span></span>
-              <input type="text" class="addr-inp" style="width:28px;" data-field="p1_addr_sec">
-              <span class="addr-single-lbl">段</span>
-              <input type="text" class="addr-inp" style="width:30px;" data-field="p1_addr_lane">
-              <span class="addr-single-lbl">巷</span>
-              <input type="text" class="addr-inp" style="width:30px;" data-field="p1_addr_alley">
-              <span class="addr-single-lbl">弄</span>
-              <input type="text" class="addr-inp" style="width:34px;" data-field="p1_addr_no">
-              <span class="addr-single-lbl">號</span>
-              <input type="text" class="addr-inp" style="width:26px;" data-field="p1_addr_fl">
-              <span class="addr-stack-lbl"><span>樓</span><span>之</span></span>
-              <input type="text" class="addr-inp" style="width:26px;" data-field="p1_addr_of">
+            <div class="addr-grid">
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_city">
+              <div class="stack-lbl"><span>縣</span><span>市</span></div>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_dist">
+              <div class="stack-lbl"><span>鄉/鎮</span><span>市/區</span></div>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_road">
+              <div class="stack-lbl"><span>路</span><span>街</span></div>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_sec">
+              <span>段</span>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_lane">
+              <span>巷</span>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_alley">
+              <span>弄</span>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_no">
+              <span>號</span>
+              <input type="text" class="inp" style="text-align:center;" data-field="p1_addr_fl">
+              <div class="stack-lbl"><span>樓</span><span>之</span></div>
             </div>
           </td>
         </tr>
         <tr>
-          <td class="lbl" style="line-height:1.4;letter-spacing:1px;">購車資訊<br><span style="letter-spacing:8px;padding-left:8px;">來源</span></td>
-          <td colspan="3" style="padding:5px 8px;">
-            <div style="margin-bottom:5px;white-space:nowrap;">
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>電視廣告</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>電視節目</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>官方網站</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>車媒試車</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_5"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>網路橫幅廣告</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_6"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>廣播</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_7"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>報紙</label>
-              <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p1_src_16"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>雜誌</label>
-              <label class="chk" style="margin-right:0;"><input type="checkbox" data-field="p1_src_8"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>DM</label>
+          <td class="lbl" style="line-height:1.35;">購車資訊<br><span style="letter-spacing:12px;padding-left:12px;">來源</span></td>
+          <td colspan="3" style="padding:5px 7px;line-height:1.85;">
+            <div>
+              <label class="chk"><input type="checkbox" data-field="p1_src_tvad"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>電視廣告</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_tvprog"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>電視節目</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_web"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>官方網站</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_media"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>車媒試車</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_banner"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>網路橫幅廣告</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_radio"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>廣播</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_news"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>報紙</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_mag"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>雜誌</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_dm"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>DM</span></label>
             </div>
-            <div style="white-space:nowrap;">
-              <label class="chk" style="margin-right:8px;"><input type="checkbox" data-field="p1_src_9"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>戶外看板</label>
-              <label class="chk" style="margin-right:8px;"><input type="checkbox" data-field="p1_src_10"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>LED電視牆</label>
-              <label class="chk" style="margin-right:8px;"><input type="checkbox" data-field="p1_src_11"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>Facebook</label>
-              <label class="chk" style="margin-right:8px;"><input type="checkbox" data-field="p1_src_12"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>Instagram</label>
-              <label class="chk" style="margin-right:8px;"><input type="checkbox" data-field="p1_src_13"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>YouTube</label>
-              <label class="chk" style="margin-right:8px;"><input type="checkbox" data-field="p1_src_14"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>TikTok</label>
-              <label class="chk" style="margin-right:0;"><input type="checkbox" data-field="p1_src_15"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>Google搜尋</label>
+            <div>
+              <label class="chk"><input type="checkbox" data-field="p1_src_billboard"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>戶外看板</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_led"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>LED電視牆</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_fb"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Facebook</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_ig"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Instagram</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_yt"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>YouTube</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_tiktok"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>TikTok</span></label>
+              <label class="chk"><input type="checkbox" data-field="p1_src_google"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Google搜尋</span></label>
             </div>
           </td>
         </tr>
       </table>
 
-      <!-- 區塊二：動態體驗 -->
-      <div class="sec-bar" style="margin-top:8px;">動態體驗</div>
-      <table class="ft">
-        <colgroup>
-          <col style="width:52%;">
-          <col style="width:48%;">
-        </colgroup>
-        <tr>
-          <td colspan="2" style="padding:5px 8px;">
-            <div class="notice-txt">
-              為保障參與試乘活動人員的權益與安全，請務必攜帶『駕駛執照』，於試乘前出示，並由業務人員留下影本。<b style="text-decoration:underline;text-underline-offset:2px;">若未攜帶駕照，恕無法參加試乘活動</b>。試駕行駛中，<b style="text-decoration:underline;text-underline-offset:2px;">請遵守交通規則，並確保行車安全</b>，並依業務人員說明指示體驗車輛性能。
-            </div>
-            <div class="notice-txt" style="margin-top:2px;">
-              因試乘衍生應遵守之交通道路管理條例、刑事、民事及保險未理賠之責任，概由駕駛人自行負責，SUZUKI不負衍生責任。
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <!-- 左側：大圓角虛線駕照影本黏貼處 -->
-          <td style="vertical-align:middle;padding:10px 12px;border-right:none;">
-            <div class="license-box" id="licenseBox" style="height:218px;border:2.2px dashed #1f2937;border-radius:36px;background:#fff;">
-              <div class="license-placeholder" id="licensePlaceholder">
-                <b style="font-size:19px;color:#6b7280;letter-spacing:2px;font-weight:500;">駕照影本黏貼處</b>
-                <small>點擊拍照或上傳駕照照片（列印時自動隱藏提示）</small>
-              </div>
-              <img id="licenseImg" class="license-img" style="display:none;" alt="駕照影本">
-              <div class="license-tools no-print" id="licenseTools" style="display:none;">
-                <button type="button" class="mini-tool-btn" id="btnLicRotate">↻ 旋轉</button>
-                <button type="button" class="mini-tool-btn" id="btnLicClear" style="background:#b91c1c;">✕ 清除</button>
-              </div>
-              <input type="file" id="licenseFile" accept="image/*" capture="environment" style="display:none;">
-            </div>
-          </td>
-          <!-- 右側：試駕同意簽名 + 日期 + 時間/里程/電量 -->
-          <td style="vertical-align:middle;padding:8px 14px 8px 6px;border-left:none;">
-            <!-- 試駕同意簽名 -->
-            <div style="display:flex;align-items:flex-end;gap:4px;">
-              <span style="font-weight:700;font-size:12px;white-space:nowrap;padding-bottom:3px;">試駕同意簽名：</span>
-              <div class="sig-box" data-sig="p1_drive_sig" style="flex:1;height:36px;border-bottom:1.2px solid #1f2937;background:transparent;">
-                <span class="sig-hint" style="font-size:10px;color:#9ca3af;">✍️ 點此簽名</span>
-                <img id="img_p1_drive_sig" style="display:none;" alt="試駕同意簽名">
-              </div>
-            </div>
-            <div style="font-size:10.5px;font-weight:700;color:#111827;margin-top:3px;padding-left:20px;">※本人已知悉試駕相關規範，並遵守交通規則等責任。</div>
+      <!-- 動態體驗 -->
+      <div class="section-bar">動態體驗</div>
+      <div class="section-note">
+        為保障參與試乘活動人員的權益與安全，請務必攜帶『駕駛執照』，於試乘前出示，並由業務人員留下影本。<span class="notice-u">若未攜帶駕照，恕無法參加試乘活動</span>。試駕行駛中，<span class="notice-u">請遵守交通規則，並確保行車安全</span>，並依業務人員說明指示體驗車輛性能。<br>
+        因試乘衍生應遵守之交通道路管理條例、刑事、民事及保險未理賠之責任，概由駕駛人自行負責，SUZUKI不負衍生責任。
+      </div>
 
-            <!-- 日期、時間、里程、電量垂直對齊 -->
-            <div style="margin-top:10px;font-size:12px;line-height:2.15;color:#111827;">
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span style="width:74px;display:inline-flex;justify-content:space-between;flex-shrink:0;"><span>日</span><span>期</span></span>：
-                <input type="text" class="inp" style="width:52px;text-align:center;border-bottom:1.2px solid #1f2937;" id="p1_date_y" data-field="p1_date_y"> /
-                <input type="text" class="inp" style="width:46px;text-align:center;border-bottom:1.2px solid #1f2937;" id="p1_date_m" data-field="p1_date_m"> /
-                <input type="text" class="inp" style="width:46px;text-align:center;border-bottom:1.2px solid #1f2937;" id="p1_date_d" data-field="p1_date_d">
-                <input type="date" id="p1_date_picker" class="no-print" style="font-size:10px;border:1px solid #cbd5e1;border-radius:4px;padding:1px;width:22px;height:20px;" title="快速選擇日期">
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span style="width:74px;letter-spacing:2px;flex-shrink:0;">開始時間</span>：
-                <input type="text" class="inp" style="width:52px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_t_start_h"> ：
-                <input type="text" class="inp" style="width:52px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_t_start_m">
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span style="width:74px;letter-spacing:2px;flex-shrink:0;">結束時間</span>：
-                <input type="text" class="inp" style="width:52px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_t_end_h"> ：
-                <input type="text" class="inp" style="width:52px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_t_end_m">
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span style="width:74px;letter-spacing:2px;flex-shrink:0;">開始里程</span>：
-                <input type="text" class="inp" style="width:128px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_km_start">
-                <span style="margin-left:2px;">KM</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span style="width:74px;letter-spacing:2px;flex-shrink:0;">結束里程</span>：
-                <input type="text" class="inp" style="width:128px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_km_end">
-                <span style="margin-left:2px;">KM</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span style="width:74px;letter-spacing:2px;flex-shrink:0;">電量格數</span>：
-                <input type="text" class="inp" style="width:128px;text-align:center;border-bottom:1.2px solid #1f2937;" data-field="p1_ev_pct">
-                <span style="margin-left:2px;">格(%)</span>
-              </div>
+      <div class="dyn-box">
+        <!-- 左側：駕照影本黏貼處 -->
+        <div class="license-box" id="licenseBox" title="點擊拍照或上傳駕照影本">
+          <input type="file" id="licenseFileInput" accept="image/*" capture="environment" style="display:none;">
+          <img id="licenseImg" alt="駕照影本" style="display:none;">
+          <div class="license-placeholder">駕照影本黏貼處</div>
+          <div class="license-actions">
+            <button type="button" class="lic-btn" id="btnLicRotate">↻ 旋轉</button>
+            <button type="button" class="lic-btn" id="btnLicClear">✕ 清除</button>
+          </div>
+        </div>
+
+        <!-- 右側：試駕同意簽名與試乘時間里程 -->
+        <div class="dyn-right">
+          <div class="dyn-row" style="align-items:flex-end;">
+            <strong style="white-space:nowrap;font-size:12px;">試駕同意簽名：</strong>
+            <div class="sig-box" data-sig="p1_drive_sig" data-title="試駕同意簽名" style="flex:1;height:36px;border-bottom:1.2px solid #111;">
+              <img class="sig-img" alt="試駕同意簽名" style="display:none;">
             </div>
-          </td>
-        </tr>
-      </table>
+          </div>
+          <div style="font-size:10.5px;font-weight:600;text-align:center;margin-top:-3px;">※本人已知悉試駕相關規範，並遵守交通規則等責任。</div>
+
+          <div class="dyn-row">
+            <div class="dyn-lbl"><span>日</span><span>期：</span></div>
+            <input type="text" class="inp-line" style="flex:1;min-width:0;" data-field="p1_drive_y">
+            <span>/</span>
+            <input type="text" class="inp-line" style="flex:1;min-width:0;" data-field="p1_drive_m">
+            <span>/</span>
+            <input type="text" class="inp-line" style="flex:1;min-width:0;" data-field="p1_drive_d">
+          </div>
+          <div class="dyn-row">
+            <div class="dyn-lbl">開始時間：</div>
+            <input type="text" class="inp-line" style="width:62px;" data-field="p1_start_h">
+            <span>:</span>
+            <input type="text" class="inp-line" style="width:62px;" data-field="p1_start_min">
+          </div>
+          <div class="dyn-row">
+            <div class="dyn-lbl">結束時間：</div>
+            <input type="text" class="inp-line" style="width:62px;" data-field="p1_end_h">
+            <span>:</span>
+            <input type="text" class="inp-line" style="width:62px;" data-field="p1_end_min">
+          </div>
+          <div class="dyn-row">
+            <div class="dyn-lbl">開始里程：</div>
+            <input type="text" class="inp-line" style="width:128px;" data-field="p1_start_km">
+            <span style="font-size:11.5px;">KM</span>
+          </div>
+          <div class="dyn-row">
+            <div class="dyn-lbl">結束里程：</div>
+            <input type="text" class="inp-line" style="width:128px;" data-field="p1_end_km">
+            <span style="font-size:11.5px;">KM</span>
+          </div>
+          <div class="dyn-row">
+            <div class="dyn-lbl">電量格數：</div>
+            <input type="text" class="inp-line" style="width:128px;" data-field="p1_battery">
+            <span style="font-size:11.5px;">格(%)</span>
+          </div>
+        </div>
+      </div>
 
       <!-- 體驗車款 -->
-      <table class="ft" style="margin-top:-1px;">
+      <table class="ft" style="border-top:none;">
         <colgroup>
-          <col style="width:12%;">
-          <col style="width:88%;">
+          <col style="width:14%;">
+          <col style="width:86%;">
         </colgroup>
         <tr>
           <td class="lbl">體驗車款</td>
-          <td style="padding:6px 8px;line-height:1.8;">
-            <label class="chk"><input type="checkbox" data-field="p1_car_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>JIMNY</label>
-            <label class="chk"><input type="checkbox" data-field="p1_car_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>SWIFT HYBRID</label>
-            <label class="chk"><input type="checkbox" data-field="p1_car_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>CARRY</label>
-            <label class="chk"><input type="checkbox" data-field="p1_car_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>SX4 S-CROSS 2WD HYBRID</label>
-            <br>
-            <label class="chk"><input type="checkbox" data-field="p1_car_5"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>VITARA S ALLGRIP HYBRID</label>
-            <label class="chk"><input type="checkbox" data-field="p1_car_6"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>e VITARA 2WD</label>
-            <label class="chk"><input type="checkbox" data-field="p1_car_7"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>e VITARA 4WD</label>
+          <td style="padding:5px 8px;line-height:1.75;">
+            <label class="chk"><input type="checkbox" data-field="p1_car_jimny"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>JIMNY</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_car_swift"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>SWIFT HYBRID</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_car_carry"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CARRY</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_car_scross"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>SX4 S-CROSS 2WD HYBRID</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_car_vitara"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>VITARA S ALLGRIP HYBRID</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_car_evitara2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>e VITARA 2WD</span></label>
+            <label class="chk"><input type="checkbox" data-field="p1_car_evitara4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>e VITARA 4WD</span></label>
           </td>
         </tr>
       </table>
 
-      <!-- 體驗路線 SVG 精準重現 -->
+      <!-- 體驗路線圖 SVG -->
       <div class="route-wrap">
-        <div class="route-title">體 驗 路 線</div>
-        <svg viewBox="0 0 740 315" width="100%" style="display:block;background:#FFF3CC;" xmlns="http://www.w3.org/2000/svg">
-          <!-- 外環淡藍道路 (圓角矩形空心粗邊) -->
-          <rect x="85" y="34" width="550" height="238" rx="34" ry="34" fill="none" stroke="#5B9BD5" stroke-width="34"/>
-
-          <!-- 上方：新富路 + 向左空心箭頭 -->
-          <text x="335" y="40" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">新富路</text>
-          <polygon points="410,34 426,23 426,29 462,29 462,39 426,39 426,45" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
-
-          <!-- 左側：永豐路 (直排) + 向下空心箭頭 -->
-          <text x="85" y="102" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">永</text>
-          <text x="85" y="122" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">豐</text>
-          <text x="85" y="142" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">路</text>
-          <polygon points="85,228 74,212 80,212 80,178 90,178 90,212 96,212" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
-
-          <!-- 下方：瑞隆東路 + 向右空心箭頭 -->
-          <polygon points="296,272 280,261 280,267 244,267 244,277 280,277 280,283" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="358" y="278" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">瑞隆東路</text>
-
-          <!-- 右側：南京路 (直排) + 向上空心箭頭 -->
-          <polygon points="635,76 624,92 630,92 630,126 640,126 640,92 646,92" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="635" y="176" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">南</text>
-          <text x="635" y="196" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">京</text>
-          <text x="635" y="216" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">路</text>
-
-          <!-- 深藍色據點方塊 -->
-          <rect x="275" y="170" width="150" height="76" rx="2" fill="#1E3A6D"/>
-          <text x="350" y="202" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">據</text>
-          <text x="350" y="232" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">點</text>
-
-          <!-- 路線框右下角版本號 -->
-          <text x="728" y="305" font-size="12" fill="#9ca3af" text-anchor="end" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">2026Q2版</text>
-        </svg>
+        <div class="route-title">體驗路線</div>
+        <div class="route-svg-box">
+          <svg viewBox="0 0 740 270" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="740" height="270" fill="#FFF3CC"/>
+            <rect x="86" y="34" width="568" height="202" rx="34" ry="34" fill="none" stroke="#5B9BD5" stroke-width="32" stroke-linejoin="round"/>
+            <text x="332" y="40" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">新富路</text>
+            <polygon points="442,34 462,21 462,29 502,29 502,39 462,39 462,47" fill="none" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+            <text x="86" y="88" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">永</text>
+            <text x="86" y="109" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">豐</text>
+            <text x="86" y="130" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">路</text>
+            <polygon points="86,214 73,194 81,194 81,158 91,158 91,194 99,194" fill="none" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="292,236 272,223 272,231 232,231 232,241 272,241 272,249" fill="none" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+            <text x="380" y="242" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">瑞隆東路</text>
+            <polygon points="654,60 641,80 649,80 649,116 659,116 659,80 667,80" fill="none" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+            <text x="654" y="150" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">南</text>
+            <text x="654" y="171" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">京</text>
+            <text x="654" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">路</text>
+            <rect x="292" y="150" width="156" height="64" rx="2" fill="#1E3A6D"/>
+            <text x="370" y="177" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">據</text>
+            <text x="370" y="204" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">點</text>
+            <text x="728" y="261" font-size="11" fill="#888888" text-anchor="end" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">2026Q2版</text>
+          </svg>
+        </div>
       </div>
 
       <div class="page-footer">2026Q2版</div>
-
-      <!-- 第 1 頁 自由手寫層 & 點位放大寫層 -->
-      <canvas class="draw-layer" id="drawCanvas1" width="1588" height="2246" data-page="1"></canvas>
-      <div class="pin-layer" data-page="1"></div>
+      <canvas class="draw-layer" id="draw-canvas-1" data-page="1"></canvas>
     </section>
   </div>
 
   <!-- ==================== 第 2 頁：購車規劃表 ==================== -->
-  <div class="page-scaler" id="scaler2" data-page="2">
-    <section class="a4-page" id="page2" data-page="2">
-      <!-- 表頭 -->
+  <div class="page-slot" id="slot-2" data-page="2">
+    <section class="a4-page" id="page-2" data-page="2">
       <div class="form-header">
-        <div class="form-title">購車規劃表</div>
-        <div class="brand-logo" aria-label="SUZUKI">
-          <svg width="32" height="30" viewBox="0 0 100 94" xmlns="http://www.w3.org/2000/svg">
-            <path d="M50 4 L90 29 L67 45 L39 27 L27 35 L66 60 L90 60 L50 89 L10 64 L33 48 L61 66 L73 58 L34 33 L10 33 Z" fill="#e60012"/>
+        <h1 class="form-title">購 車 規 劃 表</h1>
+        <div class="suzuki-logo">
+          <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 0 L86 24.5 C78 29 68 29.5 60 25 L41 13.5 L35.5 17.5 L98 59.5 C86 67 74 73 61 77.5 L38 62 L32 66.5 L68 90.5 L50 100 L2 68.5 C12 61.5 24 58.5 37 61 L59 75.5 L65 71 L2 29.5 C14 22 28 14.5 50 0 Z" fill="#e3002b"/>
           </svg>
-          <span style="font-size:24px;font-weight:900;letter-spacing:1.5px;color:#00387d;font-family:Arial,Helvetica,sans-serif;">SUZUKI</span>
+          <span style="font-size:25px;font-weight:900;color:#003a8f;letter-spacing:1.2px;font-style:italic;line-height:1;">SUZUKI</span>
         </div>
       </div>
 
-      <!-- 區塊一：試乘回饋 -->
-      <div class="sec-bar">試乘回饋</div>
-      <table class="ft" id="ratingTable">
+      <!-- 試乘回饋（左右並排） -->
+      <div class="section-bar">試乘回饋</div>
+      <table class="ft" style="margin-bottom:8px;">
         <colgroup>
-          <col style="width:10.5%;">
+          <col style="width:11%;">
           <col style="width:5.2%;">
           <col style="width:5.2%;">
           <col style="width:5.2%;">
           <col style="width:5.2%;">
           <col style="width:5.2%;">
-          <col style="width:63.5%;">
+          <col style="width:63%;">
         </colgroup>
         <tr>
-          <th style="padding:4px 2px;letter-spacing:4px;">項目</th>
-          <th colspan="5" style="padding:4px 6px;">
+          <th class="lbl" style="letter-spacing:4px;">項目</th>
+          <th colspan="5" class="lbl" style="padding:3px 6px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;">
               <span>好</span>
-              <svg viewBox="0 0 180 12" style="flex:1;height:12px;display:block;" preserveAspectRatio="none">
-                <line x1="2" y1="6" x2="178" y2="6" stroke="#111827" stroke-width="1.3"/>
-                <polyline points="8,2 2,6 8,10" fill="none" stroke="#111827" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="172,2 178,6 172,10" fill="none" stroke="#111827" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <span style="flex:1;height:1.3px;background:#111;position:relative;margin:0 4px;">
+                <span style="position:absolute;left:-1px;top:-4px;font-size:9px;line-height:1;">◀</span>
+                <span style="position:absolute;right:-1px;top:-4px;font-size:9px;line-height:1;">▶</span>
+              </span>
               <span>差</span>
             </div>
           </th>
-          <th style="padding:4px;letter-spacing:14px;padding-left:18px;">意見</th>
+          <th class="lbl" style="letter-spacing:16px;padding-left:20px;">意見</th>
         </tr>
-        <tbody id="ratingBody"></tbody>
+        <tr data-rating-row="r_ext">
+          <td class="lbl" style="letter-spacing:6px;padding-left:10px;">外觀</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td rowspan="7" style="position:relative;vertical-align:top;padding:4px 6px;">
+            <button type="button" class="inline-hw-btn" data-hw-target="p2_opinion_hw" data-hw-title="試乘意見（手寫）">✍️ 點擊手寫</button>
+            <textarea class="ta" data-field="p2_opinion_txt" style="min-height:190px;"></textarea>
+            <div class="print-mirror" data-mirror="p2_opinion_txt"></div>
+            <img class="hw-overlay-img" id="hw-img-p2_opinion_hw" style="display:none;" alt="">
+          </td>
+        </tr>
+        <tr data-rating-row="r_int">
+          <td class="lbl" style="letter-spacing:6px;padding-left:10px;">內裝</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+        </tr>
+        <tr data-rating-row="r_comf">
+          <td class="lbl">乘坐舒適</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+        </tr>
+        <tr data-rating-row="r_hand">
+          <td class="lbl">操控性能</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+        </tr>
+        <tr data-rating-row="r_pow">
+          <td class="lbl">動力表現</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+        </tr>
+        <tr data-rating-row="r_safe">
+          <td class="lbl">安全配備</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+        </tr>
+        <tr data-rating-row="r_oth">
+          <td class="lbl" style="letter-spacing:6px;padding-left:10px;">其它</td>
+          <td class="rating-cell" data-val="5"><span class="rating-num">5<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="4"><span class="rating-num">4<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="3"><span class="rating-num">3<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="2"><span class="rating-num">2<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+          <td class="rating-cell" data-val="1"><span class="rating-num">1<svg class="rating-circle-svg" viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="16" ry="12" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></span></td>
+        </tr>
       </table>
 
-      <!-- 區塊二：現有車款 -->
-      <div class="sec-bar" style="margin-top:8px;">現有車款</div>
-      <table class="ft">
+      <!-- 現有車款 -->
+      <div class="section-bar">現有車款</div>
+      <table class="ft" style="margin-bottom:8px;">
         <colgroup>
-          <col style="width:13%;">
-          <col style="width:45%;">
-          <col style="width:13%;">
-          <col style="width:29%;">
+          <col style="width:13%;"><col style="width:37%;"><col style="width:13%;"><col style="width:37%;">
         </colgroup>
         <tr>
           <td class="lbl">保有狀況</td>
           <td>
-            <label class="chk"><input type="checkbox" data-field="p2_own_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>本牌車主</label>
-            <label class="chk"><input type="checkbox" data-field="p2_own_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>它牌車主</label>
-            <label class="chk"><input type="checkbox" data-field="p2_own_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>無保有車</label>
+            <label class="chk"><input type="checkbox" data-field="p2_own_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>本牌車主</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_own_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>它牌車主</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_own_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>無保有車</span></label>
           </td>
-          <td class="lbl">保有品牌</td>
-          <td><input type="text" class="inp-full" data-field="p2_own_brand"></td>
-        </tr>
-        <tr>
           <td class="lbl">購買狀況</td>
           <td>
-            <label class="chk"><input type="checkbox" data-field="p2_buy_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>首次購車</label>
-            <label class="chk"><input type="checkbox" data-field="p2_buy_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>換購車輛</label>
-            <label class="chk"><input type="checkbox" data-field="p2_buy_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>增購車輛</label>
+            <label class="chk"><input type="checkbox" data-field="p2_buy_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>首次購車</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_buy_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>換購車輛</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_buy_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>增購車輛</span></label>
           </td>
-          <td class="lbl">保有車款</td>
-          <td><input type="text" class="inp-full" data-field="p2_own_model"></td>
         </tr>
         <tr>
+          <td class="lbl">保有品牌</td>
+          <td><input type="text" class="inp" data-field="p2_cur_brand"></td>
           <td class="lbl">年 份</td>
-          <td><input type="text" class="inp-full" data-field="p2_own_year" placeholder="例如：2020 年"></td>
+          <td><input type="text" class="inp" data-field="p2_cur_year"></td>
+        </tr>
+        <tr>
+          <td class="lbl">保有車款</td>
+          <td><input type="text" class="inp" data-field="p2_cur_model"></td>
           <td class="lbl">行駛里程</td>
-          <td><input type="text" class="inp" style="width:120px;" data-field="p2_own_km"> KM</td>
+          <td><div style="display:flex;align-items:center;"><input type="text" class="inp" style="flex:1;" data-field="p2_cur_km"><span style="font-size:11px;padding-right:4px;">KM</span></div></td>
         </tr>
         <tr>
           <td class="lbl">保有車處理</td>
           <td colspan="3">
-            <label class="chk"><input type="checkbox" data-field="p2_disp_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>買賣過戶</label>
-            <label class="chk"><input type="checkbox" data-field="p2_disp_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>報廢退稅</label>
-            <label class="chk"><input type="checkbox" data-field="p2_disp_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>持續使用</label>
-            <label class="chk"><input type="checkbox" data-field="p2_disp_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>其他：</label>
-            <input type="text" class="inp" style="width:180px;" data-field="p2_disp_other">
+            <label class="chk"><input type="checkbox" data-field="p2_disp_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>買賣過戶</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_disp_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>報廢退稅</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_disp_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>持續使用</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_disp_4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>其他：</span></label>
+            <input type="text" class="inp-line" style="width:160px;" data-field="p2_disp_other">
           </td>
         </tr>
       </table>
 
-      <!-- 區塊三：基本資料 -->
-      <div class="sec-bar" style="margin-top:8px;">基本資料</div>
-      <table class="ft">
+      <!-- 基本資料 -->
+      <div class="section-bar">基本資料</div>
+      <table class="ft" style="margin-bottom:8px;">
         <colgroup>
-          <col style="width:13%;">
-          <col style="width:27%;">
-          <col style="width:13%;">
-          <col style="width:47%;">
+          <col style="width:13%;"><col style="width:20%;"><col style="width:11%;"><col style="width:16%;"><col style="width:11%;"><col style="width:29%;">
         </colgroup>
         <tr>
           <td class="lbl">性 別</td>
           <td>
-            <label class="chk"><input type="checkbox" data-field="p2_gender_m"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>男</label>
-            <label class="chk"><input type="checkbox" data-field="p2_gender_f"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>女</label>
-            &nbsp;&nbsp;<b>年 齡</b> <input type="text" class="inp" style="width:40px;text-align:center;" data-field="p2_age">
+            <label class="chk"><input type="checkbox" data-field="p2_sex_m"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>男</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_sex_f"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>女</span></label>
           </td>
-          <td class="lbl">婚姻狀況</td>
+          <td class="lbl">年 齡</td>
+          <td><input type="text" class="inp" style="text-align:center;" data-field="p2_age"></td>
+          <td class="lbl">婚 姻</td>
           <td>
-            <label class="chk"><input type="checkbox" data-field="p2_marry_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>已婚</label>
-            <label class="chk"><input type="checkbox" data-field="p2_marry_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>未婚</label>
-            &nbsp;&nbsp;&nbsp;&nbsp;<b>家庭成員</b> <input type="text" class="inp" style="width:40px;text-align:center;" data-field="p2_family_n"> 人
+            <label class="chk"><input type="checkbox" data-field="p2_mar_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>已婚</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_mar_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>未婚</span></label>
           </td>
         </tr>
         <tr>
+          <td class="lbl">家庭成員</td>
+          <td><div style="display:flex;align-items:center;"><input type="text" class="inp" style="flex:1;text-align:center;" data-field="p2_family"><span>人</span></div></td>
           <td class="lbl">可聯絡時段</td>
           <td colspan="3">
-            <label class="chk"><input type="checkbox" data-field="p2_time_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>皆可</label>
-            <label class="chk"><input type="checkbox" data-field="p2_time_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>上午</label>
-            <label class="chk"><input type="checkbox" data-field="p2_time_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>下午</label>
-            <label class="chk"><input type="checkbox" data-field="p2_time_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>晚上</label>
-            ( <input type="text" class="inp-addr" style="width:32px;" data-field="p2_time_h1"> : <input type="text" class="inp-addr" style="width:32px;" data-field="p2_time_m1"> 至
-            <input type="text" class="inp-addr" style="width:32px;" data-field="p2_time_h2"> : <input type="text" class="inp-addr" style="width:32px;" data-field="p2_time_m2"> )
+            <label class="chk"><input type="checkbox" data-field="p2_time_all"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>皆可</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_time_am"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>上午</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_time_pm"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>下午</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_time_ev"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>晚上</span></label>
+            ( <input type="text" class="inp-line" style="width:28px;" data-field="p2_t1">:<input type="text" class="inp-line" style="width:28px;" data-field="p2_t2"> 至 <input type="text" class="inp-line" style="width:28px;" data-field="p2_t3">:<input type="text" class="inp-line" style="width:28px;" data-field="p2_t4"> )
           </td>
         </tr>
       </table>
 
-      <!-- 區塊四：購車規劃 -->
-      <div class="sec-bar" style="margin-top:8px;">購車規劃</div>
-      <table class="ft">
+      <!-- 購車規劃（精準對齊最新圖片） -->
+      <div class="section-bar">購車規劃</div>
+      <table class="ft" style="flex:1;">
         <colgroup>
           <col style="width:12%;">
-          <col style="width:38%;">
-          <col style="width:11%;">
           <col style="width:39%;">
+          <col style="width:12%;">
+          <col style="width:37%;">
         </colgroup>
-        <!-- 意向車款（無左側標籤，3 列 3 欄） -->
         <tr>
-          <td colspan="4" style="padding:6px 8px;">
-            <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;row-gap:6px;column-gap:8px;align-items:center;">
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>JIMNY</label>
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>SWIFT HYBRID</label>
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>CARRY</label>
-
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>SX4 S-CROSS 2WD HYBRID</label>
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_5"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>VITARA S ALLGRIP HYBRID</label>
-              <div></div>
-
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_6"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>e VITARA 2WD</label>
-              <label class="chk" style="margin:0;"><input type="checkbox" data-field="p2_car_7"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>e VITARA 4WD</label>
-              <div></div>
+          <td colspan="4" style="padding:5px 8px;">
+            <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4px 8px;font-size:12px;">
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_jimny"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>JIMNY</span></label>
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_swift"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>SWIFT HYBRID</span></label>
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_carry"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CARRY</span></label>
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_scross"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>SX4 S-CROSS 2WD HYBRID</span></label>
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_vitara"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>VITARA S ALLGRIP HYBRID</span></label>
+              <span></span>
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_ev2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>e VITARA 2WD</span></label>
+              <label class="chk"><input type="checkbox" data-field="p2_pcar_ev4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>e VITARA 4WD</span></label>
+              <span></span>
             </div>
           </td>
         </tr>
-        <!-- 車輛使用者 + 何時購買 並排 -->
         <tr>
           <td class="lbl">車輛使用者</td>
-          <td style="padding:5px 6px;white-space:nowrap;">
-            <label class="chk" style="margin-right:5px;"><input type="checkbox" data-field="p2_user_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>本人</label>
-            <label class="chk" style="margin-right:5px;"><input type="checkbox" data-field="p2_user_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>家人</label>
-            <label class="chk" style="margin-right:5px;"><input type="checkbox" data-field="p2_user_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>公司</label>
-            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_user_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>其他：</label>
-            <input type="text" class="inp" style="width:68px;" data-field="p2_user_other">
+          <td>
+            <label class="chk"><input type="checkbox" data-field="p2_usr_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>本人</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_usr_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>家人</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_usr_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>公司</span></label>
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_usr_4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>其他：</span></label>
+            <input type="text" class="inp-line" style="width:68px;" data-field="p2_usr_other">
           </td>
           <td class="lbl">何時購買</td>
-          <td style="padding:5px 6px;white-space:nowrap;">
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_when_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>一周</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_when_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>一個月</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_when_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>三個月</label>
-            <label class="chk" style="margin-right:0;"><input type="checkbox" data-field="p2_when_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>三個月後</label>
+          <td>
+            <label class="chk"><input type="checkbox" data-field="p2_when_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>一周</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_when_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>一個月</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_when_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>三個月</span></label>
+            <label class="chk" style="margin-right:0;"><input type="checkbox" data-field="p2_when_4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>三個月後</span></label>
           </td>
         </tr>
-        <!-- 購車用途 -->
         <tr>
           <td class="lbl">購車用途</td>
-          <td colspan="3" style="padding:5px 6px;white-space:nowrap;">
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>通勤</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>休閒</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>公務</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>載運物品</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_5"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>販售物品</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_6"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>接送家人</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_use_7"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>很少使用</label>
-            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_use_8"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>其他：</label>
-            <input type="text" class="inp" style="width:92px;" data-field="p2_use_other">
+          <td colspan="3">
+            <label class="chk"><input type="checkbox" data-field="p2_use_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>通勤</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_use_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>休閒</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_use_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>公務</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_use_4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>載運物品</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_use_5"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>販售物品</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_use_6"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>接送家人</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_use_7"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>很少使用</span></label>
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_use_8"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>其他：</span></label>
+            <input type="text" class="inp-line" style="width:92px;" data-field="p2_use_other">
           </td>
         </tr>
-        <!-- 購買方式 + 其它選購 並排 -->
         <tr>
           <td class="lbl">購買方式</td>
-          <td style="padding:5px 6px;white-space:nowrap;font-size:11px;">
-            <label class="chk" style="margin-right:4px;"><input type="checkbox" data-field="p2_pay_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>現金</label>
-            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_pay_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>分期</label>
-            <input type="text" class="inp" style="width:28px;text-align:center;" data-field="p2_pay_term">期數(月付：<input type="text" class="inp" style="width:46px;text-align:center;" data-field="p2_pay_monthly">)
-            <label class="chk" style="margin-left:3px;margin-right:0;"><input type="checkbox" data-field="p2_pay_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>租賃</label>
+          <td>
+            <label class="chk"><input type="checkbox" data-field="p2_pay_cash"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>現金</span></label>
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_pay_inst"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>分期</span></label>
+            <input type="text" class="inp-line" style="width:26px;" data-field="p2_pay_terms">期數(月付：<input type="text" class="inp-line" style="width:52px;" data-field="p2_pay_monthly">)
+            <label class="chk" style="margin-left:3px;margin-right:0;"><input type="checkbox" data-field="p2_pay_lease"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>租賃</span></label>
           </td>
           <td class="lbl">其它選購</td>
-          <td style="padding:5px 6px;white-space:nowrap;">
-            品牌：<input type="text" class="inp" style="width:95px;margin-right:8px;" data-field="p2_other_brand">
-            車款：<input type="text" class="inp" style="width:95px;" data-field="p2_other_model">
+          <td style="font-size:12px;">
+            品牌：<input type="text" class="inp-line" style="width:92px;" data-field="p2_oth_brand">
+            &nbsp;車款：<input type="text" class="inp-line" style="width:92px;" data-field="p2_oth_model">
           </td>
         </tr>
-        <!-- 保險規劃 -->
         <tr>
           <td class="lbl">保險規劃</td>
-          <td colspan="3" style="padding:5px 6px;white-space:nowrap;font-size:11.5px;">
-            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>車體險(</label>
-            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_1a"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>甲</label>/
-            <label class="chk" style="margin:0 2px;"><input type="checkbox" data-field="p2_ins_1b"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>乙</label>/
-            <label class="chk" style="margin:0 2px;"><input type="checkbox" data-field="p2_ins_1c"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>丙式</label>)
-            <label class="chk" style="margin-left:6px;margin-right:6px;"><input type="checkbox" data-field="p2_ins_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>免追償</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_ins_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>第三人責任險</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_ins_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>竊盜險</label>
-            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_ins_5"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>超額險</label>
-            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_6"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>其他：</label>
-            <input type="text" class="inp" style="width:90px;" data-field="p2_ins_other">
+          <td colspan="3">
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_body"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>車體險(</span></label>
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_a"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>甲 /</span></label>
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_b"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>乙 /</span></label>
+            <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_ins_c"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>丙式)</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_ins_no_sub"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>免追償</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_ins_3rd"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>第三人責任險</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_ins_theft"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>竊盜險</span></label>
+            <label class="chk"><input type="checkbox" data-field="p2_ins_exc"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>超額險</span></label>
+            <label class="chk" style="margin-right:2px;"><input type="checkbox" data-field="p2_ins_oth"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>其他：</span></label>
+            <input type="text" class="inp-line" style="width:88px;" data-field="p2_ins_other">
           </td>
         </tr>
-        <!-- 備註 -->
         <tr>
-          <td colspan="4" style="padding:0;height:210px;vertical-align:top;position:relative;">
-            <span style="position:absolute;top:6px;left:10px;font-weight:700;font-size:12px;letter-spacing:14px;pointer-events:none;z-index:2;">備註</span>
-            <button type="button" class="inline-hand-btn no-print" data-handbox="p2_memo">✍️ 點擊手寫</button>
-            <div class="ta-wrap" style="min-height:208px;padding-top:26px;">
-              <textarea data-field="p2_memo" id="ta_p2_memo" style="min-height:180px;" placeholder="可打字、點擊右上角放大手寫，或開啟上方全頁手寫模式於任意空白處書寫..."></textarea>
-              <div class="ta-print-mirror" id="mirror_p2_memo"></div>
-              <img class="ta-hand-img" id="img_p2_memo" style="display:none;" alt="備註手寫">
-            </div>
+          <td colspan="4" style="position:relative;vertical-align:top;padding:6px 8px;height:210px;">
+            <div style="font-size:12px;letter-spacing:14px;margin-bottom:2px;">備註</div>
+            <button type="button" class="inline-hw-btn" data-hw-target="p2_note_hw" data-hw-title="備註（手寫）">✍️ 點擊手寫</button>
+            <textarea class="ta" data-field="p2_note_txt" style="height:172px;"></textarea>
+            <div class="print-mirror" data-mirror="p2_note_txt"></div>
+            <img class="hw-overlay-img" id="hw-img-p2_note_hw" style="display:none;" alt="">
           </td>
         </tr>
       </table>
 
-      <!-- 底部業務管理資訊列（無外框線） -->
-      <div style="margin-top:8px;font-size:12px;line-height:2.1;color:#111827;padding:0 2px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr;column-gap:12px;align-items:center;">
-          <div>據點主管：<input type="text" class="inp" style="width:125px;border-bottom-color:transparent;" data-field="p2_mgr"></div>
-          <div>機會編號：<input type="text" class="inp" style="width:125px;border-bottom-color:transparent;" data-field="p2_opp_no"></div>
-          <div style="white-space:nowrap;">
-            接觸日期：
-            <input type="text" class="inp-addr" style="width:32px;border-bottom-color:transparent;" data-field="p2_contact_m"> /
-            <input type="text" class="inp-addr" style="width:32px;border-bottom-color:transparent;" data-field="p2_contact_d">
-            &nbsp;&nbsp;<input type="text" class="inp-addr" style="width:28px;border-bottom-color:transparent;" data-field="p2_contact_hh"> :
-            <input type="text" class="inp-addr" style="width:28px;border-bottom-color:transparent;" data-field="p2_contact_mm">
-          </div>
+      <!-- 底部無框線業務資訊與潛客來源 -->
+      <div style="margin-top:8px;font-size:12px;line-height:2.0;flex-shrink:0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:4px 10px;">
+          <div>據點主管：<input type="text" class="inp-line" style="width:128px;text-align:left;" data-field="p2_mgr"></div>
+          <div>機會編號：<input type="text" class="inp-line" style="width:128px;text-align:left;" data-field="p2_opp_no"></div>
+          <div>接觸日期：<input type="text" class="inp-line" style="width:42px;" data-field="p2_cd1"> / <input type="text" class="inp-line" style="width:42px;" data-field="p2_cd2"> <input type="text" class="inp-line" style="width:28px;" data-field="p2_ct1">:<input type="text" class="inp-line" style="width:28px;" data-field="p2_ct2"></div>
+          <div>銷售顧問：<input type="text" class="inp-line" style="width:128px;text-align:left;" data-field="p2_sales"></div>
+          <div>試車單號：<input type="text" class="inp-line" style="width:128px;text-align:left;" data-field="p2_td_no"></div>
+          <div>預約試車：<input type="text" class="inp-line" style="width:42px;" data-field="p2_bd1"> / <input type="text" class="inp-line" style="width:42px;" data-field="p2_bd2"> <input type="text" class="inp-line" style="width:28px;" data-field="p2_bt1">:<input type="text" class="inp-line" style="width:28px;" data-field="p2_bt2"></div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1.15fr;column-gap:12px;align-items:center;">
-          <div>銷售顧問：<input type="text" class="inp" style="width:125px;border-bottom-color:transparent;" data-field="p2_sales"></div>
-          <div>試車單號：<input type="text" class="inp" style="width:125px;border-bottom-color:transparent;" data-field="p2_test_no"></div>
-          <div style="white-space:nowrap;">
-            預約試車：
-            <input type="text" class="inp-addr" style="width:32px;border-bottom-color:transparent;" data-field="p2_book_m"> /
-            <input type="text" class="inp-addr" style="width:32px;border-bottom-color:transparent;" data-field="p2_book_d">
-            &nbsp;&nbsp;<input type="text" class="inp-addr" style="width:28px;border-bottom-color:transparent;" data-field="p2_book_hh"> :
-            <input type="text" class="inp-addr" style="width:28px;border-bottom-color:transparent;" data-field="p2_book_mm">
-          </div>
-        </div>
-        <div style="margin-top:2px;white-space:nowrap;">
-          <span style="font-weight:700;">潛客來源：</span>
-          <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_lead_1"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>來店客</label>
-          <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_lead_2"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>來電客</label>
-          <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_lead_3"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>介紹客 (舊客、親友、零服)</label>
-          <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_lead_4"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>續購</label>
-          <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_lead_5"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>外展</label>
-          <label class="chk" style="margin-right:6px;"><input type="checkbox" data-field="p2_lead_6"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>陌生拜訪</label>
-          <label class="chk" style="margin-right:0;"><input type="checkbox" data-field="p2_lead_7"><span class="chk-box"><svg viewBox="0 0 12 12"><polyline points="2,6.5 5,9.5 10,2.5"/></svg></span>官方網站</label>
+        <div style="margin-top:2px;">
+          潛客來源：
+          <label class="chk"><input type="checkbox" data-field="p2_lead_1"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>來店客</span></label>
+          <label class="chk"><input type="checkbox" data-field="p2_lead_2"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>來電客</span></label>
+          <label class="chk"><input type="checkbox" data-field="p2_lead_3"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>介紹客（舊客、親友、零服）</span></label>
+          <label class="chk"><input type="checkbox" data-field="p2_lead_4"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>續購</span></label>
+          <label class="chk"><input type="checkbox" data-field="p2_lead_5"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>外展</span></label>
+          <label class="chk"><input type="checkbox" data-field="p2_lead_6"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>陌生拜訪</span></label>
+          <label class="chk"><input type="checkbox" data-field="p2_lead_7"><span class="chk-box"><svg viewBox="0 0 12 12"><path d="M2 6.5 L4.8 9.2 L10 2.8" fill="none" stroke="#003a8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>官方網站</span></label>
         </div>
       </div>
 
       <div class="page-footer">2026Q2版</div>
-
-      <!-- 第 2 頁 自由手寫層 & 點位放大寫層 -->
-      <canvas class="draw-layer" id="drawCanvas2" width="1588" height="2246" data-page="2"></canvas>
-      <div class="pin-layer" data-page="2"></div>
+      <canvas class="draw-layer" id="draw-canvas-2" data-page="2"></canvas>
     </section>
   </div>
 
 </main>
 
-<!-- ==================== 底部使用提示 (不列印) ==================== -->
-<div class="usage-tips no-print">
-  <b>📱 平板與列印使用小提示：</b><br>
-  • <b>自由手寫</b>：切換上方「<b>✍️ 全頁手寫</b>」即可在表格任何空白處、欄位、路線圖上直接以 Apple Pencil / S Pen 或手指書寫；若使用觸控筆，建議開啟「<b>🖊️ 僅觸控筆</b>」防手掌誤觸。<br>
-  • <b>點位放大寫</b>：切換「<b>📍 點位放大寫</b>」後，點擊表格任一空白處會彈出寬大的手寫板，寫完按「放入表格」會自動將手寫字跡貼回原處，寫中文字更輕鬆！<br>
-  • <b>列印輸出 PDF</b>：點擊「<b>🖨️ 列印 / 輸出 PDF</b>」後，在系統列印設定中選擇 <b>紙張大小：A4</b>、<b>邊界：無 (None)</b>，並取消勾選「頁首與頁尾」，即可完整輸出 2 頁高解析度標準表格。
-</div>
-
-<!-- ==================== 放大手寫 / 簽名 Modal ==================== -->
-<div class="modal-backdrop no-print" id="handModal">
+<!-- 放大手寫 / 簽名彈窗 -->
+<div class="modal-backdrop" id="hwModal">
   <div class="modal-card">
-    <div class="modal-head">
-      <span id="modalTitle">放大手寫輸入</span>
-      <button type="button" class="mini-tool-btn" id="btnModalClose" style="background:rgba(255,255,255,0.2);font-size:13px;padding:4px 10px;">✕</button>
+    <div class="modal-header">
+      <span id="hwModalTitle">放大手寫輸入</span>
+      <button type="button" class="m-btn" id="hwModalClose" style="padding:3px 10px;">✕</button>
     </div>
-    <div class="modal-tools">
-      <span>墨水：</span>
-      <button class="color-dot active" data-mcolor="#111827" style="background:#111827;border-color:#94a3b8;"></button>
-      <button class="color-dot" data-mcolor="#1d4ed8" style="background:#1d4ed8;border-color:#94a3b8;"></button>
-      <button class="color-dot" data-mcolor="#dc2626" style="background:#dc2626;border-color:#94a3b8;"></button>
-      <span style="margin-left:8px;">筆粗：</span>
-      <button class="m-btn" style="padding:3px 9px;font-size:12px;" data-msize="2.6">細</button>
-      <button class="m-btn primary" style="padding:3px 9px;font-size:12px;" data-msize="4.6">中</button>
-      <button class="m-btn" style="padding:3px 9px;font-size:12px;" data-msize="8.0">粗</button>
-      <button class="m-btn danger" style="margin-left:auto;padding:4px 10px;font-size:12px;" id="btnModalClear">清除重寫</button>
-    </div>
-    <div class="modal-canvas-wrap">
-      <canvas id="modalCanvas"></canvas>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="m-btn" id="btnModalCancel">取消</button>
-      <button type="button" class="m-btn primary" id="btnModalApply">套用並放入表格</button>
+    <div class="modal-body">
+      <div class="pad-canvas-wrap">
+        <canvas id="hwPadCanvas"></canvas>
+      </div>
+      <div class="modal-tools">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="m-btn danger" id="hwPadClear">清除重寫</button>
+          <span style="font-size:12px;color:#64748b;">支援觸控筆與手指直接書寫</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="m-btn" id="hwPadCancel">取消</button>
+          <button type="button" class="m-btn primary" id="hwPadApply">套用並放入表格</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
-
-<!-- ==================== 清空確認 Modal ==================== -->
-<div class="modal-backdrop no-print" id="confirmModal">
-  <div class="modal-card confirm-box">
-    <h3>確認清空整份表單？</h3>
-    <p>這將會清除第 1 頁與第 2 頁所有的文字、勾選、評分圈選、駕照照片、簽名以及手寫筆跡，無法復原。</p>
-    <div style="display:flex;justify-content:center;gap:10px;">
-      <button type="button" class="m-btn" id="btnConfirmNo">取消</button>
-      <button type="button" class="m-btn danger" id="btnConfirmYes">確定清空</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast no-print" id="toast"></div>
 
 <script>
-(function() {
-  "use strict";
-
-  /* ========== 常數與狀態管理 ========== */
+(() => {
+  'use strict';
   const PAGE_W = 794, PAGE_H = 1123;
-  const CANVAS_SCALE = 2; // 2x 高解析度
-  const STORAGE_KEY = "suzuki_2026q2_form_v1";
+  const STORAGE_KEY = 'suzuki_2026q2_form_v3';
 
-  let currentMode = "type"; // type | draw | pin | erase
-  let currentColor = "#111827";
-  let currentSize = 3.2;
-  let penOnly = false;
+  let currentMode = 'type';
+  let currentView = 'all';
   let currentZoom = 1;
-  let activeView = "all"; // all | 1 | 2
-  let lastDrawPage = 1;
+  let penColor = '#111827';
+  let penSize = 3.2;
+  let penOnly = false;
+  let licenseRot = 0;
 
-  // 每頁手寫復原堆疊 (儲存 DataURL 快照)
-  const history = {
-    1: { undo: [], redo: [] },
-    2: { undo: [], redo: [] }
-  };
+  const undoStack = { 1: [], 2: [] };
+  const redoStack = { 1: [], 2: [] };
+  const MAX_HIST = 25;
+  const saveStatus = document.getElementById('saveStatus');
 
-  // Modal 手寫狀態
-  let modalTarget = null; // { type: 'sig'|'box'|'pin', id, page, x, y }
-  let modalColor = "#111827";
-  let modalSize = 4.6;
-  let modalHasStroke = false;
-
-  // 駕照旋轉角度
-  let licenseRotation = 0;
-
-  // Toast 訊息
-  let toastTimer = null;
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  function setStatus(txt) {
+    saveStatus.textContent = txt;
   }
 
-  /* ========== 渲染第 2 頁 試乘回饋 7 列評分表 ========== */
-  const ratingItems = ["外觀", "內裝", "乘坐舒適", "操控性能", "動力表現", "安全配備", "其它"];
-  const ratingBody = document.getElementById("ratingBody");
-  if (ratingBody) {
-    ratingItems.forEach((label, idx) => {
-      const tr = document.createElement("tr");
-      const labelStyle = label.length === 2 ? 'style="letter-spacing:8px;padding-left:10px;"' : '';
-      let html = `<td class="lbl" ${labelStyle}>${label}</td>`;
-      [5, 4, 3, 2, 1].forEach(score => {
-        html += `<td class="score-cell" data-ridx="${idx}" data-score="${score}">
-          <span class="score-num">${score}</span>
-          <svg class="score-oval" viewBox="0 0 60 28" preserveAspectRatio="none">
-            <ellipse cx="30" cy="14" rx="22" ry="11" fill="none" stroke="#dc2626" stroke-width="2.6" transform="rotate(-4 30 14)"/>
-          </svg>
-        </td>`;
-      });
-      if (idx === 0) {
-        html += `<td rowspan="7" style="padding:0;position:relative;vertical-align:top;">
-          <button type="button" class="inline-hand-btn no-print" data-handbox="p2_opinion">✍️ 點擊手寫</button>
-          <div class="ta-wrap" style="height:100%;min-height:196px;">
-            <textarea data-field="p2_opinion" id="ta_p2_opinion" style="height:100%;min-height:196px;" placeholder="請輸入試乘意見，或點擊右上角「點擊手寫」／開啟上方全頁手寫模式書寫..."></textarea>
-            <div class="ta-print-mirror" id="mirror_p2_opinion"></div>
-            <img class="ta-hand-img" id="img_p2_opinion" style="display:none;" alt="意見手寫">
-          </div>
-        </td>`;
-      }
-      tr.innerHTML = html;
-      ratingBody.appendChild(tr);
-    });
-  }
+  /* ========== 工具列收合 / 展開（固定大小與位置） ========== */
+  const toolbar = document.getElementById('toolbar');
+  const btnExpandTb = document.getElementById('btnExpandTb');
 
-  // 評分點擊事件 (單列可點選/取消)
-  document.querySelectorAll(".score-cell").forEach(cell => {
-    cell.addEventListener("click", () => {
-      if (currentMode !== "type") return;
-      const ridx = cell.getAttribute("data-ridx");
-      const wasSelected = cell.classList.contains("selected");
-      document.querySelectorAll(`.score-cell[data-ridx="${ridx}"]`).forEach(c => c.classList.remove("selected"));
-      if (!wasSelected) cell.classList.add("selected");
-      scheduleSave();
-    });
+  document.getElementById('btnCollapseTb').addEventListener('click', () => {
+    toolbar.classList.add('collapsed');
+    btnExpandTb.classList.add('show');
+    document.body.classList.add('tb-collapsed');
+  });
+  btnExpandTb.addEventListener('click', () => {
+    toolbar.classList.remove('collapsed');
+    btnExpandTb.classList.remove('show');
+    document.body.classList.remove('tb-collapsed');
   });
 
-  /* ========== 縮放與視圖切換 ========== */
-  function applyZoom(scale) {
-    currentZoom = Math.max(0.4, Math.min(2.2, scale));
-    document.getElementById("zoomLabel").textContent = Math.round(currentZoom * 100) + "%";
+  /* ========== 縮放與分頁切換 ========== */
+  const zoomLabel = document.getElementById('zoomLabel');
+  function applyZoom(z) {
+    currentZoom = Math.min(2.2, Math.max(0.45, Math.round(z * 100) / 100));
+    zoomLabel.textContent = Math.round(currentZoom * 100) + '%';
     [1, 2].forEach(p => {
-      const scaler = document.getElementById("scaler" + p);
-      const page = document.getElementById("page" + p);
-      if (scaler && page) {
-        page.style.transform = `scale(${currentZoom})`;
-        scaler.style.width = (PAGE_W * currentZoom) + "px";
-        scaler.style.height = (PAGE_H * currentZoom) + "px";
-      }
+      const slot = document.getElementById('slot-' + p);
+      const page = document.getElementById('page-' + p);
+      slot.style.width = (PAGE_W * currentZoom) + 'px';
+      slot.style.height = (PAGE_H * currentZoom) + 'px';
+      page.style.transform = `scale(${currentZoom})`;
     });
   }
+  function zoomFit() {
+    const avail = document.documentElement.clientWidth - 24;
+    applyZoom(Math.min(1.0, avail / PAGE_W));
+  }
+  document.getElementById('btnZoomFit').addEventListener('click', zoomFit);
+  document.getElementById('btnZoomIn').addEventListener('click', () => applyZoom(currentZoom + 0.1));
+  document.getElementById('btnZoomOut').addEventListener('click', () => applyZoom(currentZoom - 0.1));
 
-  function fitWidth() {
-    const avail = Math.max(320, document.documentElement.clientWidth - 24);
-    const scale = Math.min(1.15, avail / PAGE_W);
-    applyZoom(scale);
+  /* ========== 雙指捏合縮放（攔截為表格自身縮放，工具列保持鎖定大小） ========== */
+  const workspaceEl = document.getElementById('workspace');
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+
+  function getTouchDist(t1, t2) {
+    const dx = t1.clientX - t2.clientX;
+    const dy = t1.clientY - t2.clientY;
+    return Math.hypot(dx, dy);
   }
 
-  document.getElementById("btnFit").addEventListener("click", fitWidth);
-  document.getElementById("btnZoomIn").addEventListener("click", () => applyZoom(currentZoom + 0.1));
-  document.getElementById("btnZoomOut").addEventListener("click", () => applyZoom(currentZoom - 0.1));
+  workspaceEl.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+      pinchStartZoom = currentZoom;
+    }
+  }, { passive: true });
 
-  document.querySelectorAll("[data-view]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeView = btn.getAttribute("data-view");
-      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b === btn));
-      const s1 = document.getElementById("scaler1");
-      const s2 = document.getElementById("scaler2");
-      s1.classList.toggle("hidden-page", activeView === "2");
-      s2.classList.toggle("hidden-page", activeView === "1");
-      if (activeView === "1") lastDrawPage = 1;
-      if (activeView === "2") lastDrawPage = 2;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  workspaceEl.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinchStartDist > 0) {
+      e.preventDefault(); // 阻止瀏覽器原生放大整個畫面
+      const dist = getTouchDist(e.touches[0], e.touches[1]);
+      const scale = dist / pinchStartDist;
+      applyZoom(pinchStartZoom * scale);
+    }
+  }, { passive: false });
+
+  workspaceEl.addEventListener('touchend', e => {
+    if (e.touches.length < 2) {
+      pinchStartDist = 0;
+    }
+  }, { passive: true });
+
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentView = btn.dataset.view;
+      document.getElementById('slot-1').classList.toggle('hidden-page', currentView === '2');
+      document.getElementById('slot-2').classList.toggle('hidden-page', currentView === '1');
     });
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth <= 900) fitWidth();
-  });
-
-  /* ========== 操作模式與筆具切換 ========== */
-  function setMode(mode) {
-    currentMode = mode;
-    document.body.classList.remove("mode-type", "mode-draw", "mode-pin", "mode-erase");
-    document.body.classList.add("mode-" + mode);
-    document.querySelectorAll("[data-mode]").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-mode") === mode);
-    });
-    document.querySelectorAll(".a4-page").forEach(p => {
-      p.classList.toggle("mode-draw-border", mode === "draw" || mode === "erase");
-      p.classList.toggle("mode-pin-border", mode === "pin");
-    });
-    if (mode === "draw") showToast("✍️ 全頁手寫模式：可在任意空白處書寫");
-    if (mode === "pin") showToast("📍 點位放大寫：點擊表格任一空白處開啟放大手寫板");
-    if (mode === "erase") showToast("🧽 橡皮擦模式：拖曳擦除手寫筆跡");
-  }
-
-  document.querySelectorAll("[data-mode]").forEach(btn => {
-    btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode")));
-  });
-
-  document.querySelectorAll(".color-dot[data-color]").forEach(dot => {
-    dot.addEventListener("click", () => {
-      currentColor = dot.getAttribute("data-color");
-      document.querySelectorAll(".color-dot[data-color]").forEach(d => d.classList.toggle("active", d === dot));
-      if (currentMode === "erase") setMode("draw");
+  /* ========== 操作模式、顏色、筆粗 ========== */
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+      document.body.classList.remove('mode-type', 'mode-draw', 'mode-spot', 'mode-erase');
+      document.body.classList.add('mode-' + currentMode);
     });
   });
-
-  document.querySelectorAll(".size-btn[data-size]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      currentSize = parseFloat(btn.getAttribute("data-size"));
-      document.querySelectorAll(".size-btn[data-size]").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+      penColor = dot.dataset.color;
     });
   });
-
-  document.getElementById("btnPenOnly").addEventListener("click", function() {
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      penSize = parseFloat(btn.dataset.size);
+    });
+  });
+  const btnPenOnly = document.getElementById('btnPenOnly');
+  btnPenOnly.addEventListener('click', () => {
     penOnly = !penOnly;
-    this.classList.toggle("active", penOnly);
-    showToast(penOnly ? "已開啟：僅限觸控筆手寫（防手掌誤觸）" : "已關閉：手指、滑鼠、觸控筆皆可書寫");
+    btnPenOnly.classList.toggle('active', penOnly);
+    setStatus(penOnly ? '已開啟僅觸控筆' : '已允許手指與筆');
   });
 
-  /* ========== 雙頁自由手寫 Canvas (Pointer Events + 貝茲平滑 + 壓感) ========== */
-  function pushHistory(pageNum) {
-    const canvas = document.getElementById("drawCanvas" + pageNum);
-    if (!canvas) return;
-    const h = history[pageNum];
-    h.undo.push(canvas.toDataURL("image/png"));
-    if (h.undo.length > 25) h.undo.shift();
-    h.redo = [];
-  }
+  /* ========== 全頁手寫 Canvas 層 ========== */
+  const canvases = {
+    1: document.getElementById('draw-canvas-1'),
+    2: document.getElementById('draw-canvas-2')
+  };
+  const ctxs = {};
+  [1, 2].forEach(p => {
+    const c = canvases[p];
+    c.width = PAGE_W * 2;
+    c.height = PAGE_H * 2;
+    const ctx = c.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctxs[p] = ctx;
+  });
 
-  function restoreCanvasData(pageNum, dataUrl) {
-    const canvas = document.getElementById("drawCanvas" + pageNum);
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!dataUrl) return;
+  function pushUndo(p) {
+    const arr = undoStack[p];
+    arr.push(canvases[p].toDataURL('image/png'));
+    if (arr.length > MAX_HIST) arr.shift();
+    redoStack[p] = [];
+  }
+  function loadCanvasFromUrl(p, url) {
+    const ctx = ctxs[p];
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvases[p].width, canvases[p].height);
+    ctx.restore();
+    if (!url) return;
     const img = new Image();
-    img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    img.src = dataUrl;
+    img.onload = () => {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(img, 0, 0, canvases[p].width, canvases[p].height);
+      ctx.restore();
+    };
+    img.src = url;
   }
 
-  function initDrawCanvas(pageNum) {
-    const canvas = document.getElementById("drawCanvas" + pageNum);
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+  document.getElementById('btnUndo').addEventListener('click', () => {
+    const p = currentView === '2' ? 2 : 1;
+    if (!undoStack[p].length) return;
+    redoStack[p].push(canvases[p].toDataURL('image/png'));
+    loadCanvasFromUrl(p, undoStack[p].pop());
+    scheduleSave();
+  });
+  document.getElementById('btnRedo').addEventListener('click', () => {
+    const p = currentView === '2' ? 2 : 1;
+    if (!redoStack[p].length) return;
+    undoStack[p].push(canvases[p].toDataURL('image/png'));
+    loadCanvasFromUrl(p, redoStack[p].pop());
+    scheduleSave();
+  });
 
-    let drawing = false;
-    let lastPt = null;
-    let lastMid = null;
-
-    function getPt(e) {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: (e.clientX - rect.left) * (canvas.width / rect.width),
-        y: (e.clientY - rect.top) * (canvas.height / rect.height),
-        p: (e.pointerType === "pen" && e.pressure > 0) ? e.pressure : 0.5
-      };
-    }
-
-    canvas.addEventListener("pointerdown", e => {
-      if (currentMode !== "draw" && currentMode !== "erase") return;
-      if (penOnly && e.pointerType !== "pen") return;
-      e.preventDefault();
-      lastDrawPage = pageNum;
-
-      // 橡皮擦模式：檢查點擊位置是否落在簽名框或意見/備註的手寫圖片上
-      if (currentMode === "erase") {
-        const hitIds = pageNum === 1
-          ? ["p1_cust_sig", "p1_drive_sig"]
-          : ["p2_opinion", "p2_memo"];
-        for (const id of hitIds) {
-          const img = document.getElementById("img_" + id);
-          if (img && img.style.display !== "none" && img.src) {
-            const r = img.getBoundingClientRect();
-            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-              clearHandImage(id);
-              scheduleSave();
-              showToast("已擦除手寫內容");
-              return;
-            }
-          }
-        }
+  /* 清除手寫（含簽名與內嵌手寫意見/備註） */
+  function clearEmbeddedHandwritingOnPage(p) {
+    const pageEl = document.getElementById('page-' + p);
+    pageEl.querySelectorAll('.sig-box').forEach(box => {
+      const img = box.querySelector('img.sig-img');
+      if (img) {
+        img.removeAttribute('src');
+        img.style.display = 'none';
       }
-
-      pushHistory(pageNum);
-      drawing = true;
-      canvas.setPointerCapture(e.pointerId);
-      const pt = getPt(e);
-      lastPt = pt;
-      lastMid = pt;
-
-      ctx.globalCompositeOperation = (currentMode === "erase") ? "destination-out" : "source-over";
-      ctx.strokeStyle = currentColor;
-      ctx.fillStyle = currentColor;
-      const w = (currentMode === "erase") ? currentSize * 7 : currentSize * CANVAS_SCALE * (0.65 + pt.p * 0.7);
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, w / 2, 0, Math.PI * 2);
-      ctx.fill();
+      box.classList.remove('has-sig');
     });
-
-    canvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
-      if (penOnly && e.pointerType !== "pen") return;
-      e.preventDefault();
-      const pt = getPt(e);
-      const mid = { x: (lastPt.x + pt.x) / 2, y: (lastPt.y + pt.y) / 2 };
-
-      ctx.globalCompositeOperation = (currentMode === "erase") ? "destination-out" : "source-over";
-      ctx.strokeStyle = currentColor;
-      const w = (currentMode === "erase") ? currentSize * 7 : currentSize * CANVAS_SCALE * (0.65 + pt.p * 0.7);
-      ctx.lineWidth = w;
-      ctx.beginPath();
-      ctx.moveTo(lastMid.x, lastMid.y);
-      ctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
-      ctx.stroke();
-
-      lastPt = pt;
-      lastMid = mid;
+    pageEl.querySelectorAll('.hw-overlay-img').forEach(img => {
+      img.removeAttribute('src');
+      img.style.display = 'none';
     });
+  }
 
-    function stopDraw(e) {
-      if (!drawing) return;
-      drawing = false;
-      lastPt = null;
-      lastMid = null;
-      ctx.globalCompositeOperation = "source-over";
+  document.getElementById('btnClearDraw').addEventListener('click', () => {
+    const pages = currentView === 'all' ? [1, 2] : [parseInt(currentView, 10)];
+    pages.forEach(p => {
+      pushUndo(p);
+      ctxs[p].clearRect(0, 0, PAGE_W, PAGE_H);
+      clearEmbeddedHandwritingOnPage(p);
+    });
+    scheduleSave();
+    setStatus('已清除手寫');
+  });
+
+  /* 橡皮擦穿透：可直接擦除簽名與內嵌手寫圖片 */
+  function eraseEmbeddedAtClientPoint(pageNum, clientX, clientY) {
+    const pageEl = document.getElementById('page-' + pageNum);
+    let erased = false;
+    pageEl.querySelectorAll('.sig-box.has-sig').forEach(box => {
+      const r = box.getBoundingClientRect();
+      if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+        const img = box.querySelector('img.sig-img');
+        if (img) {
+          img.removeAttribute('src');
+          img.style.display = 'none';
+        }
+        box.classList.remove('has-sig');
+        erased = true;
+      }
+    });
+    pageEl.querySelectorAll('.hw-overlay-img').forEach(img => {
+      if (img.style.display === 'none' || !img.getAttribute('src')) return;
+      const cell = img.parentElement;
+      const r = cell.getBoundingClientRect();
+      if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        erased = true;
+      }
+    });
+    if (erased) {
       scheduleSave();
-    }
-    canvas.addEventListener("pointerup", stopDraw);
-    canvas.addEventListener("pointercancel", stopDraw);
-  }
-
-  initDrawCanvas(1);
-  initDrawCanvas(2);
-
-  // 復原 / 重做 / 清除手寫
-  document.getElementById("btnUndo").addEventListener("click", () => {
-    const h = history[lastDrawPage];
-    const canvas = document.getElementById("drawCanvas" + lastDrawPage);
-    if (!h.undo.length || !canvas) { showToast("沒有可復原的筆畫"); return; }
-    h.redo.push(canvas.toDataURL("image/png"));
-    restoreCanvasData(lastDrawPage, h.undo.pop());
-    scheduleSave();
-  });
-
-  document.getElementById("btnRedo").addEventListener("click", () => {
-    const h = history[lastDrawPage];
-    const canvas = document.getElementById("drawCanvas" + lastDrawPage);
-    if (!h.redo.length || !canvas) { showToast("沒有可重做的筆畫"); return; }
-    h.undo.push(canvas.toDataURL("image/png"));
-    restoreCanvasData(lastDrawPage, h.redo.pop());
-    scheduleSave();
-  });
-
-  document.getElementById("btnClearDraw").addEventListener("click", () => {
-    const canvas = document.getElementById("drawCanvas" + lastDrawPage);
-    if (!canvas) return;
-    pushHistory(lastDrawPage);
-    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
-
-    // 同時清除目前頁面的簽名框與「點擊手寫」圖片
-    const pageBoxIds = lastDrawPage === 1
-      ? ["p1_cust_sig", "p1_drive_sig"]
-      : ["p2_opinion", "p2_memo"];
-    pageBoxIds.forEach(id => clearHandImage(id));
-
-    scheduleSave();
-    showToast(`已清除第 ${lastDrawPage} 頁的所有手寫與簽名`);
-  });
-
-  // 清除單一簽名或手寫圖片欄位
-  function clearHandImage(id) {
-    const img = document.getElementById("img_" + id);
-    if (!img) return;
-    img.src = "";
-    img.style.display = "none";
-    const box = img.closest(".sig-box");
-    if (box) {
-      box.classList.remove("has-img");
-      const hint = box.querySelector(".sig-hint");
-      if (hint) hint.style.display = "flex";
+      setStatus('已擦除欄位手寫');
     }
   }
 
-  /* ========== 點位放大寫模式 ========== */
-  document.querySelectorAll(".pin-layer").forEach(layer => {
-    layer.addEventListener("click", e => {
-      if (currentMode !== "pin") return;
-      const pageNum = parseInt(layer.getAttribute("data-page"), 10);
-      lastDrawPage = pageNum;
-      const rect = layer.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width;
-      const relY = (e.clientY - rect.top) / rect.height;
-      openHandModal({
-        type: "pin",
-        page: pageNum,
-        x: relX * PAGE_W * CANVAS_SCALE,
-        y: relY * PAGE_H * CANVAS_SCALE,
-        title: `📍 第 ${pageNum} 頁 — 放大手寫貼回原處`
-      });
-    });
-  });
+  function getPageCoords(canvas, e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * PAGE_W,
+      y: ((e.clientY - rect.top) / rect.height) * PAGE_H
+    };
+  }
 
-  /* ========== 簽名框 & 意見/備註放大手寫按鈕 ========== */
-  document.querySelectorAll(".sig-box[data-sig]").forEach(box => {
-    box.addEventListener("click", () => {
-      const id = box.getAttribute("data-sig");
-      // 橡皮擦模式：直接點擊簽名框即可擦除
-      if (currentMode === "erase") {
-        clearHandImage(id);
-        scheduleSave();
-        showToast("已擦除簽名");
+  let drawingPage = null, lastPt = null;
+  [1, 2].forEach(p => {
+    const c = canvases[p];
+    const ctx = ctxs[p];
+    c.addEventListener('pointerdown', e => {
+      if (penOnly && e.pointerType !== 'pen') return;
+      if (currentMode === 'spot') {
+        const pt = getPageCoords(c, e);
+        openHwModal({ type: 'spot', page: p, x: pt.x, y: pt.y, title: '點位放大手寫（套用後貼回原處）' });
         return;
       }
-      if (currentMode !== "type") return;
-      openHandModal({ type: "sig", id, title: id === "p1_cust_sig" ? "顧客親簽" : "試駕同意簽名" });
-    });
-  });
-
-  // 橡皮擦模式：點擊意見/備註的手寫圖片即可擦除
-  ["p2_opinion", "p2_memo"].forEach(id => {
-    const img = document.getElementById("img_" + id);
-    if (!img) return;
-    img.addEventListener("click", e => {
-      if (currentMode !== "erase") return;
-      e.stopPropagation();
-      clearHandImage(id);
-      scheduleSave();
-      showToast("已擦除手寫內容");
-    });
-  });
-
-  document.querySelectorAll("[data-handbox]").forEach(btn => {
-    btn.addEventListener("click", e => {
-      e.stopPropagation();
-      const id = btn.getAttribute("data-handbox");
-      openHandModal({ type: "box", id, title: id === "p2_opinion" ? "試乘意見手寫輸入" : "備註欄手寫輸入" });
-    });
-  });
-
-  /* ========== 放大手寫 Modal 實作 ========== */
-  const handModal = document.getElementById("handModal");
-  const modalCanvas = document.getElementById("modalCanvas");
-  const mctx = modalCanvas.getContext("2d");
-
-  function resizeModalCanvas() {
-    const wrap = modalCanvas.parentElement;
-    const dpr = Math.max(2, window.devicePixelRatio || 2);
-    modalCanvas.width = wrap.clientWidth * dpr;
-    modalCanvas.height = wrap.clientHeight * dpr;
-    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    mctx.lineCap = "round";
-    mctx.lineJoin = "round";
-  }
-
-  function openHandModal(target) {
-    modalTarget = target;
-    modalHasStroke = false;
-    document.getElementById("modalTitle").textContent = target.title || "放大手寫輸入";
-    handModal.classList.add("open");
-    setTimeout(() => {
-      resizeModalCanvas();
-      mctx.clearRect(0, 0, modalCanvas.width, modalCanvas.height);
-    }, 30);
-  }
-
-  function closeHandModal() {
-    handModal.classList.remove("open");
-    modalTarget = null;
-  }
-
-  document.getElementById("btnModalClose").addEventListener("click", closeHandModal);
-  document.getElementById("btnModalCancel").addEventListener("click", closeHandModal);
-  document.getElementById("btnModalClear").addEventListener("click", () => {
-    mctx.clearRect(0, 0, modalCanvas.width, modalCanvas.height);
-    modalHasStroke = false;
-  });
-
-  document.querySelectorAll(".color-dot[data-mcolor]").forEach(dot => {
-    dot.addEventListener("click", () => {
-      modalColor = dot.getAttribute("data-mcolor");
-      document.querySelectorAll(".color-dot[data-mcolor]").forEach(d => d.classList.toggle("active", d === dot));
-    });
-  });
-  document.querySelectorAll("[data-msize]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      modalSize = parseFloat(btn.getAttribute("data-msize"));
-      document.querySelectorAll("[data-msize]").forEach(b => b.classList.toggle("primary", b === btn));
-    });
-  });
-
-  // Modal 繪圖事件
-  (function initModalDraw() {
-    let drawing = false, lastPt = null, lastMid = null;
-    function getPt(e) {
-      const rect = modalCanvas.getBoundingClientRect();
-      return {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        p: (e.pointerType === "pen" && e.pressure > 0) ? e.pressure : 0.5
-      };
-    }
-    modalCanvas.addEventListener("pointerdown", e => {
-      if (penOnly && e.pointerType !== "pen") return;
+      if (currentMode !== 'draw' && currentMode !== 'erase') return;
       e.preventDefault();
-      drawing = true;
-      modalHasStroke = true;
-      modalCanvas.setPointerCapture(e.pointerId);
-      const pt = getPt(e);
-      lastPt = pt; lastMid = pt;
-      mctx.fillStyle = modalColor;
-      mctx.beginPath();
-      mctx.arc(pt.x, pt.y, (modalSize * (0.7 + pt.p * 0.6)) / 2, 0, Math.PI * 2);
-      mctx.fill();
-    });
-    modalCanvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
-      e.preventDefault();
-      const pt = getPt(e);
-      const mid = { x: (lastPt.x + pt.x) / 2, y: (lastPt.y + pt.y) / 2 };
-      mctx.strokeStyle = modalColor;
-      mctx.lineWidth = modalSize * (0.7 + pt.p * 0.6);
-      mctx.beginPath();
-      mctx.moveTo(lastMid.x, lastMid.y);
-      mctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
-      mctx.stroke();
-      lastPt = pt; lastMid = mid;
-    });
-    function stop() { drawing = false; }
-    modalCanvas.addEventListener("pointerup", stop);
-    modalCanvas.addEventListener("pointercancel", stop);
-  })();
-
-  // 裁切透明邊界並套用
-  function trimCanvas(c) {
-    const w = c.width, h = c.height;
-    const data = c.getContext("2d").getImageData(0, 0, w, h).data;
-    let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
-    for (let y = 0; y < h; y += 2) {
-      for (let x = 0; x < w; x += 2) {
-        if (data[(y * w + x) * 4 + 3] > 20) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-          found = true;
-        }
+      if (currentMode === 'erase') {
+        eraseEmbeddedAtClientPoint(p, e.clientX, e.clientY);
       }
-    }
-    if (!found) return null;
-    const pad = 12;
-    minX = Math.max(0, minX - pad);
-    minY = Math.max(0, minY - pad);
-    maxX = Math.min(w, maxX + pad);
-    maxY = Math.min(h, maxY + pad);
-    const out = document.createElement("canvas");
-    out.width = maxX - minX;
-    out.height = maxY - minY;
-    out.getContext("2d").drawImage(c, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
-    return out;
-  }
+      c.setPointerCapture(e.pointerId);
+      pushUndo(p);
+      drawingPage = p;
+      lastPt = getPageCoords(c, e);
+      ctx.save();
+      if (currentMode === 'erase') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+      }
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+      ctx.fillStyle = currentMode === 'erase' ? '#000' : penColor;
+      ctx.fill();
+      ctx.restore();
+    });
 
-  document.getElementById("btnModalApply").addEventListener("click", () => {
-    if (!modalTarget) return;
-    if (!modalHasStroke) {
-      // 如果使用者在彈窗中按下「清除重寫」後直接套用，則把該欄位的手寫圖片清掉
-      if (modalTarget.type === "sig" || modalTarget.type === "box") {
-        clearHandImage(modalTarget.id);
+    c.addEventListener('pointermove', e => {
+      if (drawingPage !== p) return;
+      if (penOnly && e.pointerType !== 'pen') return;
+      e.preventDefault();
+      if (currentMode === 'erase') {
+        eraseEmbeddedAtClientPoint(p, e.clientX, e.clientY);
+      }
+      const pt = getPageCoords(c, e);
+      ctx.save();
+      if (currentMode === 'erase') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 24;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+      }
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      ctx.restore();
+      lastPt = pt;
+    });
+
+    const endDraw = () => {
+      if (drawingPage === p) {
+        drawingPage = null;
+        lastPt = null;
         scheduleSave();
-        showToast("已清除該欄位手寫內容");
       }
-      closeHandModal();
+    };
+    c.addEventListener('pointerup', endDraw);
+    c.addEventListener('pointercancel', endDraw);
+  });
+
+  /* ========== 放大手寫 / 簽名彈窗 ========== */
+  const hwModal = document.getElementById('hwModal');
+  const hwModalTitle = document.getElementById('hwModalTitle');
+  const hwPadCanvas = document.getElementById('hwPadCanvas');
+  const hwPadCtx = hwPadCanvas.getContext('2d');
+  let hwTarget = null, hwDrawing = false, hwHasInk = false, hwLast = null;
+
+  function resizeHwPad() {
+    const r = hwPadCanvas.parentElement.getBoundingClientRect();
+    hwPadCanvas.width = Math.max(300, Math.round(r.width * 2));
+    hwPadCanvas.height = Math.max(200, Math.round(r.height * 2));
+    hwPadCtx.setTransform(2, 0, 0, 2, 0, 0);
+    hwPadCtx.lineCap = 'round';
+    hwPadCtx.lineJoin = 'round';
+  }
+  function openHwModal(target) {
+    hwTarget = target;
+    hwModalTitle.textContent = target.title || '放大手寫輸入';
+    hwHasInk = false;
+    hwModal.classList.add('open');
+    setTimeout(resizeHwPad, 20);
+  }
+  function closeHwModal() {
+    hwModal.classList.remove('open');
+    hwTarget = null;
+  }
+
+  hwPadCanvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    hwPadCanvas.setPointerCapture(e.pointerId);
+    const r = hwPadCanvas.getBoundingClientRect();
+    hwLast = { x: e.clientX - r.left, y: e.clientY - r.top };
+    hwDrawing = true;
+    hwHasInk = true;
+    hwPadCtx.fillStyle = penColor;
+    hwPadCtx.beginPath();
+    hwPadCtx.arc(hwLast.x, hwLast.y, Math.max(2, penSize * 0.7), 0, Math.PI * 2);
+    hwPadCtx.fill();
+  });
+  hwPadCanvas.addEventListener('pointermove', e => {
+    if (!hwDrawing) return;
+    e.preventDefault();
+    const r = hwPadCanvas.getBoundingClientRect();
+    const pt = { x: e.clientX - r.left, y: e.clientY - r.top };
+    hwPadCtx.strokeStyle = penColor;
+    hwPadCtx.lineWidth = Math.max(3, penSize * 1.35);
+    hwPadCtx.beginPath();
+    hwPadCtx.moveTo(hwLast.x, hwLast.y);
+    hwPadCtx.lineTo(pt.x, pt.y);
+    hwPadCtx.stroke();
+    hwLast = pt;
+  });
+  hwPadCanvas.addEventListener('pointerup', () => { hwDrawing = false; });
+  hwPadCanvas.addEventListener('pointercancel', () => { hwDrawing = false; });
+
+  document.getElementById('hwPadClear').addEventListener('click', () => {
+    hwPadCtx.save();
+    hwPadCtx.setTransform(1, 0, 0, 1, 0, 0);
+    hwPadCtx.clearRect(0, 0, hwPadCanvas.width, hwPadCanvas.height);
+    hwPadCtx.restore();
+    hwHasInk = false;
+  });
+  document.getElementById('hwModalClose').addEventListener('click', closeHwModal);
+  document.getElementById('hwPadCancel').addEventListener('click', closeHwModal);
+
+  document.getElementById('hwPadApply').addEventListener('click', () => {
+    if (!hwTarget) return;
+    if (!hwHasInk) {
+      if (hwTarget.type === 'sig') {
+        const box = hwTarget.box;
+        const img = box.querySelector('img.sig-img');
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        box.classList.remove('has-sig');
+        scheduleSave();
+      } else if (hwTarget.type === 'overlay') {
+        const img = document.getElementById('hw-img-' + hwTarget.id);
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        scheduleSave();
+      }
+      closeHwModal();
       return;
     }
-    const trimmed = trimCanvas(modalCanvas);
-    if (!trimmed) { closeHandModal(); return; }
-    const dataUrl = trimmed.toDataURL("image/png");
 
-    if (modalTarget.type === "sig" || modalTarget.type === "box") {
-      const img = document.getElementById("img_" + modalTarget.id);
-      if (img) {
-        img.src = dataUrl;
-        img.style.display = "block";
-        const box = img.closest(".sig-box");
-        if (box) {
-          box.classList.add("has-img");
-          const hint = box.querySelector(".sig-hint");
-          if (hint) hint.style.display = "none";
-        }
-      }
-      scheduleSave();
-      showToast("已套用手寫內容");
-    } else if (modalTarget.type === "pin") {
-      const destCanvas = document.getElementById("drawCanvas" + modalTarget.page);
-      if (destCanvas) {
-        pushHistory(modalTarget.page);
-        const dctx = destCanvas.getContext("2d");
-        const targetH = Math.min(92, Math.max(40, trimmed.height * 0.24));
-        const targetW = targetH * (trimmed.width / trimmed.height);
-        dctx.drawImage(trimmed, modalTarget.x - targetW / 2, modalTarget.y - targetH / 2, targetW, targetH);
+    const dataUrl = hwPadCanvas.toDataURL('image/png');
+    if (hwTarget.type === 'sig') {
+      const box = hwTarget.box;
+      const img = box.querySelector('img.sig-img');
+      img.src = dataUrl;
+      img.style.display = 'block';
+      box.classList.add('has-sig');
+    } else if (hwTarget.type === 'overlay') {
+      const img = document.getElementById('hw-img-' + hwTarget.id);
+      img.src = dataUrl;
+      img.style.display = 'block';
+    } else if (hwTarget.type === 'spot') {
+      const p = hwTarget.page;
+      pushUndo(p);
+      const img = new Image();
+      img.onload = () => {
+        const drawW = 148, drawH = drawW * (hwPadCanvas.height / hwPadCanvas.width);
+        ctxs[p].drawImage(img, hwTarget.x - 16, hwTarget.y - drawH / 2, drawW, drawH);
         scheduleSave();
-        showToast("已貼回點擊位置（可按復原調整）");
-      }
+      };
+      img.src = dataUrl;
     }
-    closeHandModal();
+    scheduleSave();
+    closeHwModal();
   });
 
-  /* ========== 駕照拍照 / 上傳 ========== */
-  const licenseBox = document.getElementById("licenseBox");
-  const licenseFile = document.getElementById("licenseFile");
-  const licenseImg = document.getElementById("licenseImg");
-  const licensePlaceholder = document.getElementById("licensePlaceholder");
-  const licenseTools = document.getElementById("licenseTools");
-
-  licenseBox.addEventListener("click", e => {
-    if (e.target.closest(".license-tools")) return;
-    if (currentMode !== "type") return;
-    licenseFile.click();
+  document.querySelectorAll('.sig-box').forEach(box => {
+    box.addEventListener('click', () => {
+      if (currentMode !== 'type') return;
+      openHwModal({ type: 'sig', box, key: box.dataset.sig, title: box.dataset.title || '簽名' });
+    });
+  });
+  document.querySelectorAll('.inline-hw-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      openHwModal({ type: 'overlay', id: btn.dataset.hwTarget, title: btn.dataset.hwTitle });
+    });
   });
 
-  licenseFile.addEventListener("change", e => {
-    const file = e.target.files && e.target.files[0];
+  /* ========== 試乘回饋 5~1 圈選 ========== */
+  document.querySelectorAll('[data-rating-row]').forEach(row => {
+    row.querySelectorAll('.rating-cell').forEach(cell => {
+      cell.addEventListener('click', () => {
+        const already = cell.classList.contains('selected');
+        row.querySelectorAll('.rating-cell').forEach(c => c.classList.remove('selected'));
+        if (!already) cell.classList.add('selected');
+        scheduleSave();
+      });
+    });
+  });
+
+  /* ========== 駕照影本拍照上傳 / 旋轉 / 清除 ========== */
+  const licenseBox = document.getElementById('licenseBox');
+  const licenseInput = document.getElementById('licenseFileInput');
+  const licenseImg = document.getElementById('licenseImg');
+
+  licenseBox.addEventListener('click', e => {
+    if (e.target.closest('.lic-btn') || currentMode !== 'type') return;
+    licenseInput.click();
+  });
+  licenseInput.addEventListener('change', () => {
+    const file = licenseInput.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
-      licenseRotation = 0;
+      licenseRot = 0;
       licenseImg.src = ev.target.result;
-      licenseImg.style.display = "block";
-      licenseImg.style.transform = "rotate(0deg)";
-      licensePlaceholder.style.display = "none";
-      licenseTools.style.display = "flex";
+      licenseImg.style.transform = 'rotate(0deg)';
+      licenseImg.style.display = 'block';
+      licenseBox.classList.add('has-img');
       scheduleSave();
-      showToast("已載入駕照照片");
     };
     reader.readAsDataURL(file);
-    licenseFile.value = "";
   });
-
-  document.getElementById("btnLicRotate").addEventListener("click", e => {
+  document.getElementById('btnLicRotate').addEventListener('click', e => {
     e.stopPropagation();
-    licenseRotation = (licenseRotation + 90) % 360;
-    licenseImg.style.transform = `rotate(${licenseRotation}deg)`;
+    licenseRot = (licenseRot + 90) % 360;
+    licenseImg.style.transform = `rotate(${licenseRot}deg)`;
+    scheduleSave();
+  });
+  document.getElementById('btnLicClear').addEventListener('click', e => {
+    e.stopPropagation();
+    licenseImg.removeAttribute('src');
+    licenseImg.style.display = 'none';
+    licenseBox.classList.remove('has-img');
+    licenseInput.value = '';
     scheduleSave();
   });
 
-  document.getElementById("btnLicClear").addEventListener("click", e => {
-    e.stopPropagation();
-    licenseImg.src = "";
-    licenseImg.style.display = "none";
-    licensePlaceholder.style.display = "block";
-    licenseTools.style.display = "none";
-    scheduleSave();
-  });
-
-  /* ========== 日期快速選擇器 ========== */
-  const datePicker = document.getElementById("p1_date_picker");
-  if (datePicker) {
-    datePicker.addEventListener("change", () => {
-      if (!datePicker.value) return;
-      const [y, m, d] = datePicker.value.split("-");
-      document.getElementById("p1_date_y").value = y;
-      document.getElementById("p1_date_m").value = parseInt(m, 10);
-      document.getElementById("p1_date_d").value = parseInt(d, 10);
-      scheduleSave();
-    });
-  }
-
-  /* ========== Textarea 列印鏡像同步 ========== */
+  /* ========== 列印鏡像同步 ========== */
   function syncMirrors() {
-    ["p2_opinion", "p2_memo"].forEach(id => {
-      const ta = document.getElementById("ta_" + id);
-      const mr = document.getElementById("mirror_" + id);
-      if (ta && mr) mr.textContent = ta.value || "";
+    document.querySelectorAll('.print-mirror').forEach(m => {
+      const f = m.dataset.mirror;
+      const ta = document.querySelector(`[data-field="${f}"]`);
+      if (ta) m.textContent = ta.value;
     });
   }
+  document.getElementById('btnPrint').addEventListener('click', () => {
+    syncMirrors();
+    window.print();
+  });
 
-  /* ========== 本機自動暫存 (localStorage) ========== */
+  /* ========== 自動暫存 LocalStorage ========== */
   let saveTimer = null;
   function scheduleSave() {
-    const status = document.getElementById("saveStatus");
-    if (status) status.textContent = "● 儲存中...";
     clearTimeout(saveTimer);
+    setStatus('儲存中...');
     saveTimer = setTimeout(saveAll, 450);
   }
-
   function saveAll() {
     try {
-      const data = { fields: {}, checks: {}, scores: {}, sigs: {}, draw: {}, license: null };
-      document.querySelectorAll("[data-field]").forEach(el => {
-        const key = el.getAttribute("data-field");
-        if (el.type === "checkbox") data.checks[key] = el.checked;
-        else data.fields[key] = el.value;
+      const data = { fields: {}, checks: {}, ratings: {}, sigs: {}, overlays: {}, draws: {}, license: null, licenseRot };
+      document.querySelectorAll('[data-field]').forEach(el => {
+        if (el.type === 'checkbox') data.checks[el.dataset.field] = el.checked;
+        else data.fields[el.dataset.field] = el.value;
       });
-      document.querySelectorAll(".score-cell.selected").forEach(c => {
-        data.scores[c.getAttribute("data-ridx")] = c.getAttribute("data-score");
+      document.querySelectorAll('[data-rating-row]').forEach(r => {
+        const s = r.querySelector('.rating-cell.selected');
+        if (s) data.ratings[r.dataset.ratingRow] = s.dataset.val;
       });
-      ["p1_cust_sig", "p1_drive_sig", "p2_opinion", "p2_memo"].forEach(id => {
-        const img = document.getElementById("img_" + id);
-        if (img && img.src && img.style.display !== "none") data.sigs[id] = img.src;
+      document.querySelectorAll('.sig-box').forEach(b => {
+        const img = b.querySelector('img.sig-img');
+        if (b.classList.contains('has-sig') && img.getAttribute('src')) data.sigs[b.dataset.sig] = img.src;
       });
-      data.draw[1] = document.getElementById("drawCanvas1").toDataURL("image/png");
-      data.draw[2] = document.getElementById("drawCanvas2").toDataURL("image/png");
-      if (licenseImg && licenseImg.src && licenseImg.style.display !== "none") {
-        data.license = { src: licenseImg.src, rot: licenseRotation };
+      document.querySelectorAll('.hw-overlay-img').forEach(img => {
+        if (img.style.display !== 'none' && img.getAttribute('src')) data.overlays[img.id] = img.src;
+      });
+      if (licenseBox.classList.contains('has-img') && licenseImg.getAttribute('src')) {
+        data.license = licenseImg.src;
       }
+      data.draws[1] = canvases[1].toDataURL('image/png');
+      data.draws[2] = canvases[2].toDataURL('image/png');
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      document.getElementById("saveStatus").textContent = "● 已自動暫存本機";
+      setStatus('已自動暫存');
     } catch (err) {
-      document.getElementById("saveStatus").textContent = "● 暫存空間已滿";
+      setStatus('暫存空間已滿');
     }
   }
-
   function loadAll() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
-      if (data.fields) {
-        Object.entries(data.fields).forEach(([k, v]) => {
-          const el = document.querySelector(`[data-field="${k}"]`);
-          if (el && el.type !== "checkbox") el.value = v;
-        });
+      Object.entries(data.fields || {}).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-field="${k}"]`);
+        if (el) el.value = v;
+      });
+      Object.entries(data.checks || {}).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-field="${k}"]`);
+        if (el) el.checked = !!v;
+      });
+      Object.entries(data.ratings || {}).forEach(([rk, val]) => {
+        const cell = document.querySelector(`[data-rating-row="${rk}"] .rating-cell[data-val="${val}"]`);
+        if (cell) cell.classList.add('selected');
+      });
+      Object.entries(data.sigs || {}).forEach(([k, src]) => {
+        const box = document.querySelector(`.sig-box[data-sig="${k}"]`);
+        if (box) {
+          const img = box.querySelector('img.sig-img');
+          img.src = src;
+          img.style.display = 'block';
+          box.classList.add('has-sig');
+        }
+      });
+      Object.entries(data.overlays || {}).forEach(([id, src]) => {
+        const img = document.getElementById(id);
+        if (img) { img.src = src; img.style.display = 'block'; }
+      });
+      if (data.license) {
+        licenseRot = data.licenseRot || 0;
+        licenseImg.src = data.license;
+        licenseImg.style.transform = `rotate(${licenseRot}deg)`;
+        licenseImg.style.display = 'block';
+        licenseBox.classList.add('has-img');
       }
-      if (data.checks) {
-        Object.entries(data.checks).forEach(([k, v]) => {
-          const el = document.querySelector(`[data-field="${k}"]`);
-          if (el && el.type === "checkbox") el.checked = !!v;
-        });
-      }
-      if (data.scores) {
-        Object.entries(data.scores).forEach(([ridx, sc]) => {
-          const cell = document.querySelector(`.score-cell[data-ridx="${ridx}"][data-score="${sc}"]`);
-          if (cell) cell.classList.add("selected");
-        });
-      }
-      if (data.sigs) {
-        Object.entries(data.sigs).forEach(([id, src]) => {
-          const img = document.getElementById("img_" + id);
-          if (img) {
-            img.src = src;
-            img.style.display = "block";
-            const box = img.closest(".sig-box");
-            if (box) {
-              box.classList.add("has-img");
-              const hint = box.querySelector(".sig-hint");
-              if (hint) hint.style.display = "none";
-            }
-          }
-        });
-      }
-      if (data.draw) {
-        if (data.draw[1]) restoreCanvasData(1, data.draw[1]);
-        if (data.draw[2]) restoreCanvasData(2, data.draw[2]);
-      }
-      if (data.license && data.license.src) {
-        licenseRotation = data.license.rot || 0;
-        licenseImg.src = data.license.src;
-        licenseImg.style.display = "block";
-        licenseImg.style.transform = `rotate(${licenseRotation}deg)`;
-        licensePlaceholder.style.display = "none";
-        licenseTools.style.display = "flex";
+      if (data.draws) {
+        loadCanvasFromUrl(1, data.draws[1]);
+        loadCanvasFromUrl(2, data.draws[2]);
       }
       syncMirrors();
-    } catch (e) {}
+    } catch (err) {}
   }
 
-  document.querySelectorAll("[data-field]").forEach(el => {
-    el.addEventListener("input", () => { syncMirrors(); scheduleSave(); });
-    el.addEventListener("change", () => { syncMirrors(); scheduleSave(); });
+  document.querySelectorAll('[data-field]').forEach(el => {
+    el.addEventListener('input', () => { syncMirrors(); scheduleSave(); });
+    el.addEventListener('change', () => { syncMirrors(); scheduleSave(); });
   });
 
-  /* ========== 列印 / 輸出 PDF ========== */
-  document.getElementById("btnPrint").addEventListener("click", () => {
-    syncMirrors();
-    // 確保兩頁都在列印視圖內
-    const s1 = document.getElementById("scaler1");
-    const s2 = document.getElementById("scaler2");
-    const prev1 = s1.classList.contains("hidden-page");
-    const prev2 = s2.classList.contains("hidden-page");
-    s1.classList.remove("hidden-page");
-    s2.classList.remove("hidden-page");
-    setTimeout(() => {
-      window.print();
-      setTimeout(() => {
-        if (prev1) s1.classList.add("hidden-page");
-        if (prev2) s2.classList.add("hidden-page");
-      }, 300);
-    }, 80);
-  });
-
-  /* ========== 清空重填 ========== */
-  const confirmModal = document.getElementById("confirmModal");
-  document.getElementById("btnResetAll").addEventListener("click", () => confirmModal.classList.add("open"));
-  document.getElementById("btnConfirmNo").addEventListener("click", () => confirmModal.classList.remove("open"));
-  document.getElementById("btnConfirmYes").addEventListener("click", () => {
+  document.getElementById('btnResetAll').addEventListener('click', () => {
+    if (!confirm('確定要清空整份表單的輸入內容、簽名、照片與手寫筆跡嗎？')) return;
     localStorage.removeItem(STORAGE_KEY);
-    document.querySelectorAll("[data-field]").forEach(el => {
-      if (el.type === "checkbox") el.checked = false;
-      else el.value = "";
+    document.querySelectorAll('[data-field]').forEach(el => {
+      if (el.type === 'checkbox') el.checked = false; else el.value = '';
     });
-    document.querySelectorAll(".score-cell.selected").forEach(c => c.classList.remove("selected"));
-    ["p1_cust_sig", "p1_drive_sig", "p2_opinion", "p2_memo"].forEach(id => {
-      clearHandImage(id);
-    });
+    document.querySelectorAll('.rating-cell.selected').forEach(c => c.classList.remove('selected'));
     [1, 2].forEach(p => {
-      const c = document.getElementById("drawCanvas" + p);
-      c.getContext("2d").clearRect(0, 0, c.width, c.height);
-      history[p].undo = [];
-      history[p].redo = [];
+      ctxs[p].clearRect(0, 0, PAGE_W, PAGE_H);
+      undoStack[p] = [];
+      redoStack[p] = [];
+      clearEmbeddedHandwritingOnPage(p);
     });
-    licenseImg.src = "";
-    licenseImg.style.display = "none";
-    licensePlaceholder.style.display = "block";
-    licenseTools.style.display = "none";
+    licenseImg.removeAttribute('src');
+    licenseImg.style.display = 'none';
+    licenseBox.classList.remove('has-img');
     syncMirrors();
-    confirmModal.classList.remove("open");
-    document.getElementById("saveStatus").textContent = "● 已清空";
-    showToast("已清空整份表單");
+    setStatus('已清空重填');
   });
 
-  /* ========== 初始化 ========== */
-  const toolbarEl = document.querySelector(".toolbar");
-  const btnCollapseToolbar = document.getElementById("btnCollapseToolbar");
-  const btnExpandToolbar = document.getElementById("btnExpandToolbar");
-  if (toolbarEl && btnCollapseToolbar && btnExpandToolbar) {
-    btnCollapseToolbar.addEventListener("click", () => {
-      toolbarEl.classList.add("collapsed");
-      btnExpandToolbar.classList.add("show");
-    });
-    btnExpandToolbar.addEventListener("click", () => {
-      toolbarEl.classList.remove("collapsed");
-      btnExpandToolbar.classList.remove("show");
-    });
-  }
-
+  zoomFit();
   loadAll();
-  fitWidth();
 })();
 </script>
 </body>
