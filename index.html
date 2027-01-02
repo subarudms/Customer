@@ -2572,8 +2572,7 @@
   });
 
   document.getElementById('btnResetAll').addEventListener('click', () => {
-    if (!confirm('確定要清空整份表單的輸入內容、簽名、照片與手寫筆跡嗎？
-（清空後會建立全新客戶紀錄，不會覆蓋已存到雲端的資料）')) return;
+    if (!confirm('確定要清空整份表單的輸入內容、簽名、照片與手寫筆跡嗎？\n（清空後會建立全新客戶紀錄，不會覆蓋已存到雲端的資料）')) return;
     localStorage.removeItem(STORAGE_KEY);
     clearFormDomOnly();
     resetCloudMeta();
@@ -3272,8 +3271,7 @@
   });
   document.getElementById('btnConflictForce').addEventListener('click', () => {
     if (!pendingConflictCtx) return;
-    if (!confirm('確定要強制以目前平板的內容覆蓋雲端最新版本嗎？
-（系統會先自動把雲端舊版複製到「衝突備份」資料夾，不會遺失。）')) return;
+    if (!confirm('確定要強制以目前平板的內容覆蓋雲端最新版本嗎？\n（系統會先自動把雲端舊版複製到「衝突備份」資料夾，不會遺失。）')) return;
     const ctx = pendingConflictCtx;
     pendingConflictCtx = null;
     cloudConflictModal.classList.remove('open');
