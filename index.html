@@ -739,6 +739,139 @@
   .m-btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
   .m-btn.danger { color: #dc2626; border-color: #fca5a5; }
 
+  /* ========== 雲端同步按鈕與彈窗樣式（不影響表格排版） ========== */
+  .tb-btn.btn-cloud { background: #0f766e; color: #fff; font-weight: 600; }
+  .tb-btn.btn-cloud:hover { background: #0d9488; }
+  .tb-btn.btn-cloud-pdf { background: #1d4ed8; color: #fff; font-weight: 600; }
+  .tb-btn.btn-cloud-pdf:hover { background: #2563eb; }
+  .tb-btn.btn-cloud-list { background: rgba(56, 189, 248, 0.22); color: #e0f2fe; border-color: rgba(125, 211, 252, 0.35); }
+  .tb-btn.btn-cloud-cfg { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
+  .tb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .cloud-pill {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .cloud-pill.synced { background: rgba(22, 163, 74, 0.28); color: #bbf7d0; }
+  .cloud-pill.dirty { background: rgba(234, 179, 8, 0.28); color: #fef08a; }
+  .cloud-pill.error { background: rgba(220, 38, 38, 0.3); color: #fecaca; }
+
+  .cloud-modal-card { width: min(94vw, 680px); max-height: 88vh; }
+  .cloud-modal-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f8fafc;
+    overflow-y: auto;
+    font-size: 13px;
+    color: #1e293b;
+  }
+  .cloud-field { display: flex; flex-direction: column; gap: 4px; }
+  .cloud-field label { font-size: 12px; font-weight: 700; color: #334155; }
+  .cloud-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #fff;
+    color: #0f172a;
+    outline: none;
+  }
+  .cloud-input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+  .cloud-info-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .cloud-warn-box {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    color: #9a3412;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .cloud-draft-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 48vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .cloud-draft-item {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cloud-draft-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cloud-draft-title { font-weight: 700; font-size: 13.5px; color: #0f172a; }
+  .cloud-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    margin-left: 4px;
+  }
+  .cloud-tag.pdf { background: #dcfce7; color: #166534; }
+  .cloud-tag.draft { background: #fef3c7; color: #92400e; }
+  .cloud-tag.ver { background: #dbeafe; color: #1e40af; }
+  .cloud-draft-meta { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+  .cloud-draft-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+  .cloud-diff-list {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .cloud-busy {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .cloud-busy.open { display: flex; }
+  .cloud-busy-card {
+    background: #fff;
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 18px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    min-width: 240px;
+  }
+
   /* ========== 精準 A4 列印樣式 ========== */
   @page {
     size: A4 portrait;
@@ -843,11 +976,19 @@
   </div>
 
   <div class="tb-group">
+    <button class="tb-btn btn-cloud" id="btnCloudSave" title="儲存草稿至共用雲端">☁️ 存草稿</button>
+    <button class="tb-btn btn-cloud-pdf" id="btnCloudPdf" title="自動轉成 A4 PDF 並上傳共用 Google Drive & 寫入試算表">📄 上傳PDF</button>
+    <button class="tb-btn btn-cloud-list" id="btnCloudList" title="檢視或載入其他平板存的雲端草稿">📂 雲端草稿</button>
+    <button class="tb-btn btn-cloud-cfg" id="btnCloudCfg" title="設定共用雲端網址與裝置名稱">⚙️</button>
+  </div>
+
+  <div class="tb-group">
     <button class="tb-btn btn-print" id="btnPrint">🖨️ 列印/PDF</button>
     <button class="tb-btn btn-danger" id="btnResetAll">清空重填</button>
     <button class="tb-btn btn-collapse" id="btnCollapseTb">▲ 收合</button>
   </div>
 
+  <span class="cloud-pill" id="cloudPill">雲端未設定</span>
   <span class="save-status" id="saveStatus">已就緒</span>
 </header>
 
@@ -1422,11 +1563,126 @@
   </div>
 </div>
 
+<!-- 雲端儲存 / 上傳 PDF 彈窗 -->
+<div class="modal-backdrop" id="cloudSaveModal">
+  <div class="modal-card cloud-modal-card" style="max-width:520px;">
+    <div class="modal-header">
+      <span id="cloudSaveTitle">☁️ 儲存至共用雲端</span>
+      <button type="button" class="m-btn" id="cloudSaveClose" style="padding:3px 10px;">✕</button>
+    </div>
+    <div class="cloud-modal-body">
+      <div class="cloud-info-box" id="cloudSaveInfo"></div>
+      <div class="cloud-field">
+        <label for="cloudDisplayName">客戶稱呼 / 檔名識別（選填，僅用於雲端總表與 PDF 檔名，不會更動表格內容）</label>
+        <input type="text" class="cloud-input" id="cloudDisplayName" placeholder="例如：陳先生、王小明（留空則以電話或紀錄編號命名）" />
+      </div>
+      <div class="cloud-field" id="cloudFileNameWrap" style="display:none;">
+        <label for="cloudPdfFileName">PDF 檔名（選填，留空將自動命名）</label>
+        <input type="text" class="cloud-input" id="cloudPdfFileName" placeholder="自動命名：日期_稱呼_電話_版本.pdf" />
+      </div>
+      <div style="font-size:11.5px;color:#64748b;line-height:1.45;">
+        ※ 若多台裝置同時修改同一份草稿，系統會先比對雲端版本號，避免後存覆蓋先存。
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button type="button" class="m-btn" id="cloudSaveCancel">取消</button>
+        <button type="button" class="m-btn primary" id="cloudSaveConfirm">確認執行</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 雲端草稿清單彈窗 -->
+<div class="modal-backdrop" id="cloudListModal">
+  <div class="modal-card cloud-modal-card">
+    <div class="modal-header">
+      <span>📂 共用雲端草稿 &amp; 已存 PDF</span>
+      <button type="button" class="m-btn" id="cloudListClose" style="padding:3px 10px;">✕</button>
+    </div>
+    <div class="cloud-modal-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="text" class="cloud-input" id="cloudSearchInput" style="flex:1;min-width:180px;" placeholder="搜尋客戶稱呼、電話、車款、銷售顧問或單號..." />
+        <button type="button" class="m-btn primary" id="cloudListRefresh">重新整理</button>
+      </div>
+      <div id="cloudListLinks" style="font-size:12px;display:flex;gap:12px;flex-wrap:wrap;"></div>
+      <div class="cloud-draft-list" id="cloudDraftList">
+        <div style="color:#64748b;text-align:center;padding:20px;">請先設定雲端網址</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 版本衝突處理彈窗（避免後存覆蓋先存） -->
+<div class="modal-backdrop" id="cloudConflictModal">
+  <div class="modal-card cloud-modal-card">
+    <div class="modal-header" style="background:#9a3412;">
+      <span>⚠️ 偵測到草稿衝突（已攔截覆蓋）</span>
+      <button type="button" class="m-btn" id="cloudConflictClose" style="padding:3px 10px;">✕</button>
+    </div>
+    <div class="cloud-modal-body">
+      <div class="cloud-warn-box" id="cloudConflictMsg"></div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;">
+        <div style="font-size:12.5px;font-weight:700;color:#0f172a;">兩邊內容差異項目：</div>
+        <ul class="cloud-diff-list" id="cloudConflictDiffs"></ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+        <button type="button" class="m-btn primary" id="btnConflictSaveCopy">另存為新草稿（保留兩份，最安全推薦）</button>
+        <button type="button" class="m-btn" id="btnConflictLoadServer">改用雲端最新版（放棄本機修改）</button>
+        <button type="button" class="m-btn danger" id="btnConflictForce">強制覆蓋雲端（系統會先自動備份雲端舊版）</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 雲端設定彈窗 -->
+<div class="modal-backdrop" id="cloudSettingsModal">
+  <div class="modal-card cloud-modal-card" style="max-width:560px;">
+    <div class="modal-header">
+      <span>⚙️ 共用雲端設定</span>
+      <button type="button" class="m-btn" id="cloudCfgClose" style="padding:3px 10px;">✕</button>
+    </div>
+    <div class="cloud-modal-body">
+      <div class="cloud-field">
+        <label for="cfgGasUrl">Google Apps Script 網頁應用程式網址（結尾 /exec）</label>
+        <input type="url" class="cloud-input" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="cloud-field">
+        <label for="cfgToken">存取密碼（選填，需與 Code.gs 的 API_TOKEN 一致；留空代表有連結就能用）</label>
+        <input type="text" class="cloud-input" id="cfgToken" placeholder="留空表示不設密碼" />
+      </div>
+      <div class="cloud-field">
+        <label for="cfgDeviceName">本機裝置名稱（用於標記是哪一台平板更新草稿）</label>
+        <input type="text" class="cloud-input" id="cfgDeviceName" placeholder="例如：展間平板 A" />
+      </div>
+      <div class="cloud-info-box">
+        提示：把部署後的網址貼到 <code>index.html</code> 腳本頂端的 <code>DEFAULT_GAS_URL</code> 後重新發佈，任何打開連結的平板都會自動連到同一個雲端，不用每台手動設定。
+      </div>
+      <div id="cfgTestResult" style="font-size:12px;min-height:18px;color:#334155;"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;">
+        <button type="button" class="m-btn" id="btnCfgTest">測試連線</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="m-btn" id="btnCfgCancel">取消</button>
+          <button type="button" class="m-btn primary" id="btnCfgSave">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 雲端處理中遮罩（使用 modal-backdrop 確保列印自動隱藏） -->
+<div class="modal-backdrop cloud-busy" id="cloudBusy" style="z-index:2500;">
+  <div class="cloud-busy-card" id="cloudBusyText">處理中...</div>
+</div>
+
 <script>
 (() => {
   'use strict';
   const PAGE_W = 794, PAGE_H = 1123;
   const STORAGE_KEY = 'suzuki_2026q2_form_v3';
+  const CLOUD_CFG_KEY = 'suzuki_2026q2_cloud_cfg_v1';
+
+  /* ========== 共用雲端預設設定（部署 GAS 後將 /exec 網址貼到此處，所有有連結的平板免設定直接共用） ========== */
+  const DEFAULT_GAS_URL = '';
+  const DEFAULT_API_TOKEN = ''; // 選填：若 Code.gs 有設 API_TOKEN，請填寫相同密碼
 
   let currentMode = 'type';
   let currentView = 'all';
@@ -1435,6 +1691,18 @@
   let penSize = 3.2;
   let penOnly = false;
   let licenseRot = 0;
+  let cloudMeta = {
+    recordId: '',
+    version: 0,
+    displayName: '',
+    updatedAt: '',
+    updatedBy: '',
+    dirty: false,
+    pdfFileName: '',
+    pdfUrl: ''
+  };
+  let pendingCloudSaveMode = 'draft';
+  let pendingConflictCtx = null;
 
   const undoStack = { 1: [], 2: [] };
   const redoStack = { 1: [], 2: [] };
@@ -2007,19 +2275,104 @@
     if (e.target.closest('.lic-btn') || currentMode !== 'type') return;
     licenseInput.click();
   });
-  licenseInput.addEventListener('change', () => {
+  /* 駕照照片自動壓縮（最長邊預設 1200px / JPEG 0.78，超過目標大小自動降壓） */
+  function estimateDataUrlBytes(dataUrl) {
+    const idx = dataUrl.indexOf(',');
+    const b64Len = idx >= 0 ? (dataUrl.length - idx - 1) : dataUrl.length;
+    return Math.round(b64Len * 0.75);
+  }
+  function formatBytesShort(bytes) {
+    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + 'MB';
+    return Math.max(1, Math.round(bytes / 1024)) + 'KB';
+  }
+  function renderCompressedFromSource(srcObj, srcW, srcH, maxDim, quality) {
+    const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+    const tw = Math.max(1, Math.round(srcW * scale));
+    const th = Math.max(1, Math.round(srcH * scale));
+    const c = document.createElement('canvas');
+    c.width = tw;
+    c.height = th;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, tw, th);
+    ctx.drawImage(srcObj, 0, 0, tw, th);
+    return c.toDataURL('image/jpeg', quality);
+  }
+  function compressSourceToDataUrl(srcObj, srcW, srcH) {
+    const TARGET_BYTES = 260 * 1024;
+    const attempts = [
+      [1200, 0.78],
+      [1200, 0.64],
+      [1024, 0.56],
+      [900, 0.50]
+    ];
+    let best = '';
+    for (let i = 0; i < attempts.length; i++) {
+      best = renderCompressedFromSource(srcObj, srcW, srcH, attempts[i][0], attempts[i][1]);
+      if (estimateDataUrlBytes(best) <= TARGET_BYTES) break;
+    }
+    return best;
+  }
+  async function compressImageFile(file) {
+    if (typeof createImageBitmap === 'function') {
+      try {
+        const bmp = await createImageBitmap(file);
+        const out = compressSourceToDataUrl(bmp, bmp.width, bmp.height);
+        if (typeof bmp.close === 'function') bmp.close();
+        return out;
+      } catch (e) {}
+    }
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('讀取照片失敗'));
+      reader.onload = ev => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('解析照片失敗'));
+        img.onload = () => {
+          resolve(compressSourceToDataUrl(img, img.naturalWidth || img.width, img.naturalHeight || img.height));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function compressDataUrlIfLarge(dataUrl, callback) {
+    if (!dataUrl || estimateDataUrlBytes(dataUrl) <= 320 * 1024) return;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const compressed = compressSourceToDataUrl(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+        if (estimateDataUrlBytes(compressed) < estimateDataUrlBytes(dataUrl)) {
+          callback(compressed);
+        }
+      } catch (e) {}
+    };
+    img.src = dataUrl;
+  }
+
+  licenseInput.addEventListener('change', async () => {
     const file = licenseInput.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
+    const origSize = file.size || 0;
+    setStatus('駕照壓縮中...');
+    try {
+      const compressedUrl = await compressImageFile(file);
+      const newSize = estimateDataUrlBytes(compressedUrl);
       licenseRot = 0;
-      licenseImg.src = ev.target.result;
+      licenseImg.src = compressedUrl;
       licenseImg.style.transform = 'rotate(0deg)';
       licenseImg.style.display = 'block';
       licenseBox.classList.add('has-img');
+      licenseInput.value = '';
       scheduleSave();
-    };
-    reader.readAsDataURL(file);
+      if (origSize > 0) {
+        setStatus(`駕照已壓縮 (${formatBytesShort(origSize)} → ${formatBytesShort(newSize)})`);
+      }
+    } catch (err) {
+      setStatus('駕照處理失敗，請重試');
+      alert('駕照照片處理失敗，請重新拍攝或選擇其他圖片。');
+      licenseInput.value = '';
+    }
   });
   document.getElementById('btnLicRotate').addEventListener('click', e => {
     e.stopPropagation();
@@ -2049,100 +2402,52 @@
     window.print();
   });
 
-  /* ========== 自動暫存 LocalStorage ========== */
-  let saveTimer = null;
-  function scheduleSave() {
-    clearTimeout(saveTimer);
-    setStatus('儲存中...');
-    saveTimer = setTimeout(saveAll, 450);
-  }
-  function saveAll() {
+  /* ========== 表單資料收集 / 還原與自動暫存 LocalStorage ========== */
+  function canvasHasInk(canvas) {
     try {
-      const data = { fields: {}, checks: {}, ratings: {}, sigs: {}, overlays: {}, draws: {}, license: null, licenseRot };
-      document.querySelectorAll('[data-field]').forEach(el => {
-        if (el.type === 'checkbox') data.checks[el.dataset.field] = el.checked;
-        else data.fields[el.dataset.field] = el.value;
-      });
-      document.querySelectorAll('[data-rating-row]').forEach(r => {
-        const s = r.querySelector('.rating-cell.selected');
-        if (s) data.ratings[r.dataset.ratingRow] = s.dataset.val;
-      });
-      document.querySelectorAll('.sig-box').forEach(b => {
-        const img = b.querySelector('img.sig-img');
-        if (b.classList.contains('has-sig') && img.getAttribute('src')) data.sigs[b.dataset.sig] = img.src;
-      });
-      document.querySelectorAll('.hw-overlay-img').forEach(img => {
-        if (img.style.display !== 'none' && img.getAttribute('src')) data.overlays[img.id] = img.src;
-      });
-      if (licenseBox.classList.contains('has-img') && licenseImg.getAttribute('src')) {
-        data.license = licenseImg.src;
+      const ctx = canvas.getContext('2d');
+      const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < d.length; i += 16) {
+        if (d[i] > 10) return true;
       }
-      data.draws[1] = canvases[1].toDataURL('image/png');
-      data.draws[2] = canvases[2].toDataURL('image/png');
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      setStatus('已自動暫存');
-    } catch (err) {
-      setStatus('暫存空間已滿');
+      return false;
+    } catch (e) {
+      return false;
     }
   }
-  function loadAll() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const data = JSON.parse(raw);
-      Object.entries(data.fields || {}).forEach(([k, v]) => {
-        const el = document.querySelector(`[data-field="${k}"]`);
-        if (el) el.value = v;
-      });
-      Object.entries(data.checks || {}).forEach(([k, v]) => {
-        const el = document.querySelector(`[data-field="${k}"]`);
-        if (el) el.checked = !!v;
-      });
-      Object.entries(data.ratings || {}).forEach(([rk, val]) => {
-        const cell = document.querySelector(`[data-rating-row="${rk}"] .rating-cell[data-val="${val}"]`);
-        if (cell) cell.classList.add('selected');
-      });
-      Object.entries(data.sigs || {}).forEach(([k, src]) => {
-        const box = document.querySelector(`.sig-box[data-sig="${k}"]`);
-        if (box) {
-          const img = box.querySelector('img.sig-img');
-          img.src = src;
-          img.style.display = 'block';
-          box.classList.add('has-sig');
-          trimSignatureDataUrl(src, trimmed => {
-            if (box.classList.contains('has-sig') && img.getAttribute('src') === src) {
-              img.src = trimmed;
-            }
-          });
-        }
-      });
-      Object.entries(data.overlays || {}).forEach(([id, src]) => {
-        const img = document.getElementById(id);
-        if (img) { img.src = src; img.style.display = 'block'; }
-      });
-      if (data.license) {
-        licenseRot = data.licenseRot || 0;
-        licenseImg.src = data.license;
-        licenseImg.style.transform = `rotate(${licenseRot}deg)`;
-        licenseImg.style.display = 'block';
-        licenseBox.classList.add('has-img');
-      }
-      if (data.draws) {
-        loadCanvasFromUrl(1, data.draws[1]);
-        loadCanvasFromUrl(2, data.draws[2]);
-      }
-      syncMirrors();
-    } catch (err) {}
+
+  function collectFormPayload() {
+    const data = {
+      fields: {}, checks: {}, ratings: {}, sigs: {}, overlays: {},
+      draws: {}, license: null, licenseRot, hasCanvasInk: false
+    };
+    document.querySelectorAll('[data-field]').forEach(el => {
+      if (el.type === 'checkbox') data.checks[el.dataset.field] = el.checked;
+      else data.fields[el.dataset.field] = el.value;
+    });
+    document.querySelectorAll('[data-rating-row]').forEach(r => {
+      const s = r.querySelector('.rating-cell.selected');
+      if (s) data.ratings[r.dataset.ratingRow] = s.dataset.val;
+    });
+    document.querySelectorAll('.sig-box').forEach(b => {
+      const img = b.querySelector('img.sig-img');
+      if (b.classList.contains('has-sig') && img.getAttribute('src')) data.sigs[b.dataset.sig] = img.src;
+    });
+    document.querySelectorAll('.hw-overlay-img').forEach(img => {
+      if (img.style.display !== 'none' && img.getAttribute('src')) data.overlays[img.id] = img.src;
+    });
+    if (licenseBox.classList.contains('has-img') && licenseImg.getAttribute('src')) {
+      data.license = licenseImg.src;
+    }
+    const c1Ink = canvasHasInk(canvases[1]);
+    const c2Ink = canvasHasInk(canvases[2]);
+    data.hasCanvasInk = c1Ink || c2Ink;
+    data.draws[1] = c1Ink ? canvases[1].toDataURL('image/png') : '';
+    data.draws[2] = c2Ink ? canvases[2].toDataURL('image/png') : '';
+    return data;
   }
 
-  document.querySelectorAll('[data-field]').forEach(el => {
-    el.addEventListener('input', () => { syncMirrors(); scheduleSave(); });
-    el.addEventListener('change', () => { syncMirrors(); scheduleSave(); });
-  });
-
-  document.getElementById('btnResetAll').addEventListener('click', () => {
-    if (!confirm('確定要清空整份表單的輸入內容、簽名、照片與手寫筆跡嗎？')) return;
-    localStorage.removeItem(STORAGE_KEY);
+  function clearFormDomOnly() {
     document.querySelectorAll('[data-field]').forEach(el => {
       if (el.type === 'checkbox') el.checked = false; else el.value = '';
     });
@@ -2153,16 +2458,877 @@
       redoStack[p] = [];
       clearEmbeddedHandwritingOnPage(p);
     });
+    licenseRot = 0;
     licenseImg.removeAttribute('src');
+    licenseImg.style.transform = 'rotate(0deg)';
     licenseImg.style.display = 'none';
     licenseBox.classList.remove('has-img');
+    licenseInput.value = '';
     syncMirrors();
+  }
+
+  function applyFormPayload(data, opts) {
+    const clearFirst = !opts || opts.clearFirst !== false;
+    if (clearFirst) clearFormDomOnly();
+    Object.entries(data.fields || {}).forEach(([k, v]) => {
+      const el = document.querySelector(`[data-field="${k}"]`);
+      if (el) el.value = v;
+    });
+    Object.entries(data.checks || {}).forEach(([k, v]) => {
+      const el = document.querySelector(`[data-field="${k}"]`);
+      if (el) el.checked = !!v;
+    });
+    Object.entries(data.ratings || {}).forEach(([rk, val]) => {
+      const cell = document.querySelector(`[data-rating-row="${rk}"] .rating-cell[data-val="${val}"]`);
+      if (cell) cell.classList.add('selected');
+    });
+    Object.entries(data.sigs || {}).forEach(([k, src]) => {
+      const box = document.querySelector(`.sig-box[data-sig="${k}"]`);
+      if (box && src) {
+        const img = box.querySelector('img.sig-img');
+        img.src = src;
+        img.style.display = 'block';
+        box.classList.add('has-sig');
+        trimSignatureDataUrl(src, trimmed => {
+          if (box.classList.contains('has-sig') && img.getAttribute('src') === src) {
+            img.src = trimmed;
+          }
+        });
+      }
+    });
+    Object.entries(data.overlays || {}).forEach(([id, src]) => {
+      const img = document.getElementById(id);
+      if (img && src) { img.src = src; img.style.display = 'block'; }
+    });
+    if (data.license) {
+      licenseRot = data.licenseRot || 0;
+      licenseImg.src = data.license;
+      licenseImg.style.transform = `rotate(${licenseRot}deg)`;
+      licenseImg.style.display = 'block';
+      licenseBox.classList.add('has-img');
+      compressDataUrlIfLarge(data.license, slimUrl => {
+        if (licenseBox.classList.contains('has-img') && licenseImg.getAttribute('src') === data.license) {
+          licenseImg.src = slimUrl;
+        }
+      });
+    }
+    if (data.draws) {
+      loadCanvasFromUrl(1, data.draws[1] || '');
+      loadCanvasFromUrl(2, data.draws[2] || '');
+    }
+    syncMirrors();
+  }
+
+  function resetCloudMeta() {
+    cloudMeta = {
+      recordId: '', version: 0, displayName: '', updatedAt: '', updatedBy: '',
+      dirty: false, pdfFileName: '', pdfUrl: ''
+    };
+    updateCloudPill();
+  }
+
+  let saveTimer = null;
+  function scheduleSave(markDirty) {
+    if (markDirty !== false) {
+      cloudMeta.dirty = true;
+      updateCloudPill();
+    }
+    clearTimeout(saveTimer);
+    setStatus('儲存中...');
+    saveTimer = setTimeout(saveAll, 450);
+  }
+  function saveAll() {
+    const data = collectFormPayload();
+    data.meta = cloudMeta;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      setStatus('已自動暫存');
+    } catch (err) {
+      try {
+        const slim = Object.assign({}, data, { license: null });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+        setStatus('本機空間有限（請上傳雲端保存駕照）');
+      } catch (err2) {
+        setStatus('本機暫存已滿，請上傳雲端');
+      }
+    }
+  }
+  function loadAll() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.meta && typeof data.meta === 'object') {
+        cloudMeta = Object.assign(cloudMeta, data.meta);
+      }
+      applyFormPayload(data, { clearFirst: false });
+      updateCloudPill();
+    } catch (err) {}
+  }
+
+  document.querySelectorAll('[data-field]').forEach(el => {
+    el.addEventListener('input', () => { syncMirrors(); scheduleSave(); });
+    el.addEventListener('change', () => { syncMirrors(); scheduleSave(); });
+  });
+
+  document.getElementById('btnResetAll').addEventListener('click', () => {
+    if (!confirm('確定要清空整份表單的輸入內容、簽名、照片與手寫筆跡嗎？
+（清空後會建立全新客戶紀錄，不會覆蓋已存到雲端的資料）')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    clearFormDomOnly();
+    resetCloudMeta();
     setStatus('已清空重填');
+  });
+
+  /* ========== 共用雲端同步（Google Apps Script + Drive PDF + Sheets + 版本防覆蓋鎖） ========== */
+  const cloudPill = document.getElementById('cloudPill');
+  const cloudBusy = document.getElementById('cloudBusy');
+  const cloudBusyText = document.getElementById('cloudBusyText');
+
+  function showBusy(text) {
+    cloudBusyText.textContent = text || '處理中...';
+    cloudBusy.classList.add('open');
+  }
+  function hideBusy() {
+    cloudBusy.classList.remove('open');
+  }
+
+  function makeRandomTag(len) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  function loadCloudConfig() {
+    let cfg = {
+      gasUrl: DEFAULT_GAS_URL || '',
+      token: DEFAULT_API_TOKEN || '',
+      deviceId: '',
+      deviceName: ''
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}');
+      if (saved.gasUrl) cfg.gasUrl = saved.gasUrl;
+      if (typeof saved.token === 'string' && saved.token) cfg.token = saved.token;
+      if (saved.deviceId) cfg.deviceId = saved.deviceId;
+      if (saved.deviceName) cfg.deviceName = saved.deviceName;
+    } catch (e) {}
+
+    // 支援網址參數 ?gas=https://... 與 #key=... 自動設定（分享連結給新平板免手動設定）
+    try {
+      const params = new URLSearchParams(location.search);
+      const qGas = (params.get('gas') || '').trim();
+      if (qGas.indexOf('https://script.google.com/macros/s/') === 0 && qGas.indexOf('/exec') > 0) {
+        cfg.gasUrl = qGas;
+        saveCloudConfig(cfg);
+      }
+      const hKey = location.hash && location.hash.startsWith('#key=')
+        ? decodeURIComponent(location.hash.slice(5))
+        : '';
+      if (hKey) {
+        cfg.token = hKey;
+        saveCloudConfig(cfg);
+      }
+    } catch (e) {}
+
+    if (!cfg.deviceId) {
+      cfg.deviceId = 'DEV-' + makeRandomTag(4);
+      if (!cfg.deviceName) cfg.deviceName = '平板-' + cfg.deviceId.slice(-4);
+      saveCloudConfig(cfg);
+    } else if (!cfg.deviceName) {
+      cfg.deviceName = '平板-' + cfg.deviceId.slice(-4);
+      saveCloudConfig(cfg);
+    }
+    return cfg;
+  }
+
+  function saveCloudConfig(cfg) {
+    try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  let cloudCfg = loadCloudConfig();
+
+  function updateCloudPill(customText, cls) {
+    cloudPill.classList.remove('synced', 'dirty', 'error');
+    if (customText) {
+      cloudPill.textContent = customText;
+      if (cls) cloudPill.classList.add(cls);
+      return;
+    }
+    if (!cloudCfg.gasUrl) {
+      cloudPill.textContent = '雲端未設定';
+      return;
+    }
+    if (cloudMeta.recordId && cloudMeta.version > 0) {
+      if (cloudMeta.dirty) {
+        cloudPill.textContent = `未同步 · v${cloudMeta.version}`;
+        cloudPill.classList.add('dirty');
+      } else {
+        cloudPill.textContent = `已同步 · v${cloudMeta.version}`;
+        cloudPill.classList.add('synced');
+      }
+    } else if (cloudMeta.dirty) {
+      cloudPill.textContent = '本機草稿(未上傳)';
+      cloudPill.classList.add('dirty');
+    } else {
+      cloudPill.textContent = '雲端已連線';
+      cloudPill.classList.add('synced');
+    }
+  }
+
+  function generateNewRecordId() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `REC-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}-${makeRandomTag(4)}`;
+  }
+
+  async function callGasApi(bodyObj) {
+    if (!cloudCfg.gasUrl) {
+      throw new Error('尚未設定 Google Apps Script 網址，請先點工具列「⚙️」設定。');
+    }
+    const reqPayload = Object.assign({}, bodyObj, {
+      token: cloudCfg.token || '',
+      deviceId: cloudCfg.deviceId,
+      deviceName: cloudCfg.deviceName
+    });
+    const res = await fetch(cloudCfg.gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(reqPayload),
+      redirect: 'follow'
+    });
+    const txt = await res.text();
+    let json = null;
+    try {
+      json = JSON.parse(txt);
+    } catch (e) {
+      throw new Error('雲端回傳格式非 JSON，請確認 GAS 已部署為「網頁應用程式」且存取權限設為「所有人」。');
+    }
+    return json;
+  }
+
+  /* 按需動態載入 PDF 轉檔元件（不影響離線啟動與原本網頁載入速度） */
+  function loadExternalScript(urls) {
+    return new Promise((resolve, reject) => {
+      let i = 0;
+      const tryNext = () => {
+        if (i >= urls.length) {
+          reject(new Error('無法載入 PDF 轉檔元件，請確認網路連線。'));
+          return;
+        }
+        const src = urls[i++];
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => { s.remove(); tryNext(); };
+        document.head.appendChild(s);
+      };
+      tryNext();
+    });
+  }
+
+  async function ensurePdfLibs() {
+    if (typeof window.html2canvas !== 'function') {
+      await loadExternalScript([
+        'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+        'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+      ]);
+    }
+    if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
+      await loadExternalScript([
+        'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+        'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+      ]);
+    }
+  }
+
+  function renderRotatedImageDataUrl(imgEl, rotDeg) {
+    const nw = imgEl.naturalWidth || imgEl.width;
+    const nh = imgEl.naturalHeight || imgEl.height;
+    if (!nw || !nh) return imgEl.src;
+    const rad = ((rotDeg % 360) + 360) % 360;
+    if (rad === 0) return imgEl.src;
+    const c = document.createElement('canvas');
+    if (rad === 90 || rad === 270) { c.width = nh; c.height = nw; }
+    else { c.width = nw; c.height = nh; }
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate((rad * Math.PI) / 180);
+    ctx.drawImage(imgEl, -nw / 2, -nh / 2, nw, nh);
+    return c.toDataURL('image/jpeg', 0.86);
+  }
+
+  function applyContainRectToCloneImg(imgClone, containerW, containerH, naturalW, naturalH, alignBottom) {
+    if (!containerW || !containerH || !naturalW || !naturalH) return;
+    const scale = Math.min(containerW / naturalW, containerH / naturalH);
+    const rw = Math.max(1, naturalW * scale);
+    const rh = Math.max(1, naturalH * scale);
+    const left = (containerW - rw) / 2;
+    const top = alignBottom ? (containerH - rh) : ((containerH - rh) / 2);
+    imgClone.style.position = 'absolute';
+    imgClone.style.inset = 'auto';
+    imgClone.style.maxWidth = 'none';
+    imgClone.style.maxHeight = 'none';
+    imgClone.style.width = rw + 'px';
+    imgClone.style.height = rh + 'px';
+    imgClone.style.left = left + 'px';
+    imgClone.style.top = top + 'px';
+    imgClone.style.transform = 'none';
+  }
+
+  function waitImgReady(imgEl) {
+    return imgEl.complete && imgEl.naturalWidth > 0
+      ? Promise.resolve()
+      : new Promise(resolve => { imgEl.onload = resolve; imgEl.onerror = resolve; });
+  }
+
+  async function buildPageCaptureClone(pageNum) {
+    const origPage = document.getElementById('page-' + pageNum);
+    const clone = origPage.cloneNode(true);
+    clone.style.transform = 'none';
+    clone.style.width = PAGE_W + 'px';
+    clone.style.height = PAGE_H + 'px';
+    clone.style.margin = '0';
+
+    // 1. 複製輸入值並將文字 input 轉為靜態元素，避免 html2canvas 垂直裁切
+    const origInputs = origPage.querySelectorAll('input');
+    const cloneInputs = clone.querySelectorAll('input');
+    origInputs.forEach((oInp, idx) => {
+      const cInp = cloneInputs[idx];
+      if (!cInp) return;
+      if (oInp.type === 'checkbox') {
+        cInp.checked = oInp.checked;
+        if (oInp.checked) cInp.setAttribute('checked', 'checked');
+        else cInp.removeAttribute('checked');
+      } else if (oInp.type !== 'file') {
+        const val = oInp.value || '';
+        const isLine = oInp.classList.contains('inp-line');
+        const rep = document.createElement(isLine ? 'span' : 'div');
+        rep.className = cInp.className;
+        rep.setAttribute('style', cInp.getAttribute('style') || '');
+        rep.textContent = val;
+        rep.style.display = isLine ? 'inline-flex' : 'flex';
+        rep.style.alignItems = isLine ? 'flex-end' : 'center';
+        const align = oInp.style.textAlign || (isLine ? 'center' : 'left');
+        rep.style.justifyContent = align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start');
+        rep.style.whiteSpace = 'nowrap';
+        rep.style.overflow = 'hidden';
+        if (isLine) {
+          rep.style.minHeight = '16px';
+          rep.style.lineHeight = '1.2';
+          rep.style.borderBottom = '1px solid #222';
+        } else {
+          rep.style.minHeight = '19px';
+          rep.style.lineHeight = '1.25';
+        }
+        cInp.replaceWith(rep);
+      }
+    });
+
+    // 2. 同步 textarea 到 .print-mirror
+    clone.querySelectorAll('.print-mirror').forEach(m => {
+      const f = m.dataset.mirror;
+      const oTa = origPage.querySelector(`[data-field="${f}"]`);
+      m.textContent = oTa ? oTa.value : '';
+      m.style.display = 'block';
+    });
+    clone.querySelectorAll('.ta, .inline-hw-btn, .license-actions').forEach(el => {
+      el.style.display = 'none';
+    });
+
+    // 3. 明確設定 SVG 尺寸確保 html2canvas 正確繪製勾選、評分圈與路線圖
+    clone.querySelectorAll('.chk-box svg').forEach(svg => {
+      svg.setAttribute('width', '10');
+      svg.setAttribute('height', '10');
+    });
+    clone.querySelectorAll('.rating-circle-svg').forEach(svg => {
+      svg.setAttribute('width', '40');
+      svg.setAttribute('height', '28');
+    });
+
+    // 4. 複製全頁手寫 Canvas 位元圖為 img
+    const origCanvas = canvases[pageNum];
+    const cloneCanvas = clone.querySelector('.draw-layer');
+    if (origCanvas && cloneCanvas) {
+      const drawImg = document.createElement('img');
+      drawImg.src = origCanvas.toDataURL('image/png');
+      drawImg.style.position = 'absolute';
+      drawImg.style.inset = '0';
+      drawImg.style.width = PAGE_W + 'px';
+      drawImg.style.height = PAGE_H + 'px';
+      drawImg.style.pointerEvents = 'none';
+      drawImg.style.zIndex = '40';
+      cloneCanvas.replaceWith(drawImg);
+    }
+
+    // 5. 掛載到螢幕外固定 794x1123 舞台（完全不動真實畫面）
+    const stage = document.createElement('div');
+    stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;height:1123px;background:#fff;overflow:hidden;pointer-events:none;z-index:-1;';
+    stage.appendChild(clone);
+    document.body.appendChild(stage);
+
+    // 6. 先等待所有可見圖片解碼完成，再量測 naturalWidth/Height
+    const visibleImgs = Array.from(clone.querySelectorAll('img')).filter(im => im.getAttribute('src') && im.style.display !== 'none');
+    await Promise.all(visibleImgs.map(waitImgReady));
+
+    const routeSvg = clone.querySelector('.route-svg-box svg');
+    if (routeSvg) {
+      const boxRect = routeSvg.parentElement.getBoundingClientRect();
+      if (boxRect.width > 0 && boxRect.height > 0) {
+        routeSvg.setAttribute('width', Math.round(boxRect.width));
+        routeSvg.setAttribute('height', Math.round(boxRect.height));
+      }
+    }
+
+    // 7. 精確定位簽名、手寫意見／備註與駕照照片（含旋轉）
+    const origSigs = origPage.querySelectorAll('.sig-box');
+    const cloneSigs = clone.querySelectorAll('.sig-box');
+    origSigs.forEach((oBox, idx) => {
+      const cBox = cloneSigs[idx];
+      const cImg = cBox && cBox.querySelector('img.sig-img');
+      if (oBox.classList.contains('has-sig') && cImg && cImg.getAttribute('src')) {
+        const isDrive = oBox.dataset.sig === 'p1_drive_sig';
+        const padL = isDrive ? 2 : 4, padR = isDrive ? 2 : 4, padT = isDrive ? 1 : 2, padB = isDrive ? 2 : 2;
+        const r = cBox.getBoundingClientRect();
+        const iw = Math.max(10, r.width - padL - padR);
+        const ih = Math.max(10, r.height - padT - padB);
+        applyContainRectToCloneImg(cImg, iw, ih, cImg.naturalWidth || iw, cImg.naturalHeight || ih, isDrive);
+        cImg.style.left = (parseFloat(cImg.style.left) + padL) + 'px';
+        cImg.style.top = (parseFloat(cImg.style.top) + padT) + 'px';
+      }
+    });
+
+    const cloneOverlays = clone.querySelectorAll('.hw-overlay-img');
+    cloneOverlays.forEach(cImg => {
+      if (cImg && cImg.style.display !== 'none' && cImg.getAttribute('src')) {
+        const r = cImg.parentElement.getBoundingClientRect();
+        applyContainRectToCloneImg(cImg, r.width, r.height, cImg.naturalWidth || r.width, cImg.naturalHeight || r.height, false);
+      }
+    });
+
+    if (pageNum === 1 && licenseBox.classList.contains('has-img') && licenseImg.getAttribute('src')) {
+      await waitImgReady(licenseImg);
+      const cLicBox = clone.querySelector('#licenseBox');
+      const cLicImg = clone.querySelector('#licenseImg');
+      if (cLicBox && cLicImg) {
+        cLicImg.src = renderRotatedImageDataUrl(licenseImg, licenseRot);
+        await waitImgReady(cLicImg);
+        const br = cLicBox.getBoundingClientRect();
+        const iw = Math.max(20, br.width * 0.94);
+        const ih = Math.max(20, br.height * 0.94);
+        applyContainRectToCloneImg(cLicImg, iw, ih, cLicImg.naturalWidth || iw, cLicImg.naturalHeight || ih, false);
+        cLicImg.style.left = ((br.width - parseFloat(cLicImg.style.width)) / 2) + 'px';
+        cLicImg.style.top = ((br.height - parseFloat(cLicImg.style.height)) / 2) + 'px';
+      }
+    }
+
+    return { stage, clone };
+  }
+
+  async function generateFormPdfBase64() {
+    await ensurePdfLibs();
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+    for (let p = 1; p <= 2; p++) {
+      showBusy(`正在產生 PDF（第 ${p}/2 頁）...`);
+      const { stage, clone } = await buildPageCaptureClone(p);
+      try {
+        const rendered = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          width: PAGE_W,
+          height: PAGE_H,
+          windowWidth: PAGE_W,
+          windowHeight: PAGE_H,
+          logging: false
+        });
+        const jpgData = rendered.toDataURL('image/jpeg', 0.82);
+        if (p > 1) pdf.addPage('a4', 'portrait');
+        pdf.addImage(jpgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+      } finally {
+        stage.remove();
+      }
+    }
+    const dataUri = pdf.output('datauristring');
+    return dataUri.slice(dataUri.indexOf(',') + 1);
+  }
+
+  /* 差異項目分析（供衝突彈窗提示使用者） */
+  function computeConflictDiffs(localP, serverP) {
+    const diffs = [];
+    const lf = (localP && localP.fields) || {}, sf = (serverP && serverP.fields) || {};
+    const lc = (localP && localP.checks) || {}, sc = (serverP && serverP.checks) || {};
+    const lr = (localP && localP.ratings) || {}, sr = (serverP && serverP.ratings) || {};
+    const ls = (localP && localP.sigs) || {}, ss = (serverP && serverP.sigs) || {};
+    const lo = (localP && localP.overlays) || {}, so = (serverP && serverP.overlays) || {};
+
+    const checksMap = [
+      ['電話', (lf.p1_phone || '') !== (sf.p1_phone || '')],
+      ['E-mail', (lf.p1_email || '') !== (sf.p1_email || '')],
+      ['地址', ['city','dist','road','sec','lane','alley','no','fl'].some(k => (lf['p1_addr_' + k] || '') !== (sf['p1_addr_' + k] || ''))],
+      ['教育程度 / 資訊來源 / 個資同意', Object.keys(Object.assign({}, lc, sc)).some(k => (k.startsWith('p1_edu_') || k.startsWith('p1_src_') || k === 'p1_agree_privacy') && (!!lc[k] !== !!sc[k]))],
+      ['試駕日期 / 時間 / 里程 / 電量', ['p1_drive_y','p1_drive_m','p1_drive_d','p1_start_h','p1_start_min','p1_end_h','p1_end_min','p1_start_km','p1_end_km','p1_battery'].some(k => (lf[k] || '') !== (sf[k] || ''))],
+      ['體驗車款勾選', Object.keys(Object.assign({}, lc, sc)).some(k => k.startsWith('p1_car_') && (!!lc[k] !== !!sc[k]))],
+      ['顧客親簽', (ls.p1_customer_sig || '') !== (ss.p1_customer_sig || '')],
+      ['試駕同意簽名', (ls.p1_drive_sig || '') !== (ss.p1_drive_sig || '')],
+      ['駕照照片', ((localP && localP.license) || '') !== ((serverP && serverP.license) || '') || ((localP && localP.licenseRot) || 0) !== ((serverP && serverP.licenseRot) || 0)],
+      ['試乘回饋評分', Object.keys(Object.assign({}, lr, sr)).some(k => (lr[k] || '') !== (sr[k] || ''))],
+      ['試乘意見（文字或手寫）', (lf.p2_opinion_txt || '') !== (sf.p2_opinion_txt || '') || (lo['hw-img-p2_opinion_hw'] || '') !== (so['hw-img-p2_opinion_hw'] || '')],
+      ['現有車款 / 個人資料', ['p2_cur_brand','p2_cur_year','p2_cur_model','p2_cur_km','p2_disp_other','p2_age','p2_family'].some(k => (lf[k] || '') !== (sf[k] || '')) || Object.keys(Object.assign({}, lc, sc)).some(k => (k.startsWith('p2_own_') || k.startsWith('p2_buy_') || k.startsWith('p2_disp_') || k.startsWith('p2_sex_') || k.startsWith('p2_mar_') || k.startsWith('p2_time_')) && (!!lc[k] !== !!sc[k]))],
+      ['購車規劃 / 保險', ['p2_usr_other','p2_use_other','p2_pay_terms','p2_pay_monthly','p2_oth_brand','p2_oth_model','p2_ins_other'].some(k => (lf[k] || '') !== (sf[k] || '')) || Object.keys(Object.assign({}, lc, sc)).some(k => (k.startsWith('p2_pcar_') || k.startsWith('p2_usr_') || k.startsWith('p2_when_') || k.startsWith('p2_use_') || k.startsWith('p2_pay_') || k.startsWith('p2_ins_')) && (!!lc[k] !== !!sc[k]))],
+      ['備註（文字或手寫）', (lf.p2_note_txt || '') !== (sf.p2_note_txt || '') || (lo['hw-img-p2_note_hw'] || '') !== (so['hw-img-p2_note_hw'] || '')],
+      ['底部業務資訊 / 潛客來源', ['p2_mgr','p2_sales','p2_opp_no','p2_td_no','p2_cd1','p2_cd2','p2_ct1','p2_ct2','p2_bd1','p2_bd2','p2_bt1','p2_bt2'].some(k => (lf[k] || '') !== (sf[k] || '')) || Object.keys(Object.assign({}, lc, sc)).some(k => k.startsWith('p2_lead_') && (!!lc[k] !== !!sc[k]))],
+      ['第 1 頁全頁手寫筆跡', ((localP && localP.draws && localP.draws[1]) || '') !== ((serverP && serverP.draws && serverP.draws[1]) || '')],
+      ['第 2 頁全頁手寫筆跡', ((localP && localP.draws && localP.draws[2]) || '') !== ((serverP && serverP.draws && serverP.draws[2]) || '')]
+    ];
+    checksMap.forEach(([label, changed]) => { if (changed) diffs.push(label); });
+    return diffs;
+  }
+
+  /* 彈窗控制 */
+  const cloudSaveModal = document.getElementById('cloudSaveModal');
+  const cloudListModal = document.getElementById('cloudListModal');
+  const cloudConflictModal = document.getElementById('cloudConflictModal');
+  const cloudSettingsModal = document.getElementById('cloudSettingsModal');
+
+  function openCloudSaveModal(mode) {
+    if (!cloudCfg.gasUrl) {
+      openCloudSettingsModal();
+      return;
+    }
+    pendingCloudSaveMode = mode;
+    document.getElementById('cloudSaveTitle').textContent = mode === 'pdf'
+      ? '📄 產生 PDF 並上傳共用雲端'
+      : '☁️ 儲存草稿至共用雲端';
+    document.getElementById('cloudFileNameWrap').style.display = mode === 'pdf' ? 'flex' : 'none';
+    document.getElementById('cloudDisplayName').value = cloudMeta.displayName || '';
+    document.getElementById('cloudPdfFileName').value = '';
+    const info = document.getElementById('cloudSaveInfo');
+    if (cloudMeta.recordId && cloudMeta.version > 0) {
+      info.innerHTML = `目前編輯雲端紀錄：<strong>${escapeHtml(cloudMeta.recordId)}</strong>（基準版本 <strong>v${cloudMeta.version}</strong>）<br>上次更新：${escapeHtml(cloudMeta.updatedBy || '未知裝置')} · ${escapeHtml(cloudMeta.updatedAt || '')}`;
+    } else {
+      info.innerHTML = '這是一筆<strong>新客戶紀錄</strong>，上傳後會自動配發專屬紀錄 ID 並設為 <strong>v1</strong>，所有有連結的平板皆可檢視與續填。';
+    }
+    document.getElementById('cloudSaveConfirm').textContent = mode === 'pdf' ? '產生 PDF 並上傳' : '儲存草稿';
+    cloudSaveModal.classList.add('open');
+  }
+
+  async function executeCloudSave(opts) {
+    const mode = opts.mode;
+    const displayName = (opts.displayName || '').trim();
+    const pdfFileName = (opts.pdfFileName || '').trim();
+    const forceOverwrite = !!opts.forceOverwrite;
+    const saveAsCopy = !!opts.saveAsCopy;
+
+    const recordId = saveAsCopy ? generateNewRecordId() : (cloudMeta.recordId || generateNewRecordId());
+    const expectedVersion = saveAsCopy ? 0 : (cloudMeta.version || 0);
+    const localPayload = opts.localPayload || collectFormPayload();
+
+    try {
+      let pdfBase64 = opts.pdfBase64 || '';
+      if (mode === 'pdf') {
+        if (!pdfBase64) pdfBase64 = await generateFormPdfBase64();
+        showBusy('正在上傳 PDF 與資料至共用雲端...');
+      } else {
+        showBusy('正在儲存草稿至共用雲端...');
+      }
+      const finalName = saveAsCopy && displayName ? (displayName + '(副本)') : displayName;
+      const resp = await callGasApi({
+        action: mode === 'pdf' ? 'submitPdf' : 'saveDraft',
+        recordId,
+        expectedVersion,
+        forceOverwrite,
+        displayName: finalName,
+        pdfFileName,
+        pdfBase64,
+        payload: localPayload
+      });
+      hideBusy();
+
+      if (resp && resp.conflict) {
+        pendingConflictCtx = {
+          mode,
+          displayName,
+          pdfFileName,
+          pdfBase64,
+          localPayload,
+          serverResp: resp
+        };
+        openConflictModal(resp, localPayload);
+        return;
+      }
+
+      if (!resp || !resp.ok) {
+        alert((resp && resp.message) || '雲端儲存失敗，請稍後再試。');
+        updateCloudPill('上傳失敗', 'error');
+        return;
+      }
+
+      cloudMeta = {
+        recordId: resp.recordId,
+        version: resp.version,
+        displayName: resp.displayName || finalName,
+        updatedAt: resp.updatedAt,
+        updatedBy: resp.updatedBy,
+        dirty: false,
+        pdfFileName: resp.pdfFileName || '',
+        pdfUrl: resp.pdfUrl || ''
+      };
+      saveAll();
+      updateCloudPill();
+      setStatus(resp.message || '雲端同步完成');
+      if (mode === 'pdf' && resp.pdfUrl) {
+        alert(`✅ 已完成上傳！
+檔案：${resp.pdfFileName}
+版本：v${resp.version}
+
+已同步寫入 Google 試算表「客戶總表」。`);
+      }
+    } catch (err) {
+      hideBusy();
+      alert('雲端作業失敗：' + (err && err.message ? err.message : err));
+      updateCloudPill('連線錯誤', 'error');
+    }
+  }
+
+  function openConflictModal(serverResp, localPayload) {
+    document.getElementById('cloudConflictMsg').innerHTML =
+      `<strong>${escapeHtml(serverResp.message || '雲端版本已更新')}</strong><br>` +
+      `本機基準：<strong>v${cloudMeta.version || 0}</strong> ／ 雲端最新：<strong>v${serverResp.serverVersion}</strong>（${escapeHtml(serverResp.serverUpdatedBy || '其他裝置')} · ${escapeHtml(serverResp.serverUpdatedAt || '')}）`;
+    const listEl = document.getElementById('cloudConflictDiffs');
+    const diffs = computeConflictDiffs(localPayload, serverResp.serverPayload);
+    listEl.innerHTML = diffs.length
+      ? diffs.map(d => `<li>${escapeHtml(d)}</li>`).join('')
+      : '<li>偵測到版本號不同（可能是重複點擊或僅 metadata 更新）</li>';
+    cloudConflictModal.classList.add('open');
+  }
+
+  async function refreshCloudDraftList() {
+    if (!cloudCfg.gasUrl) return;
+    const listEl = document.getElementById('cloudDraftList');
+    const linksEl = document.getElementById('cloudListLinks');
+    const q = document.getElementById('cloudSearchInput').value.trim();
+    listEl.innerHTML = '<div style="color:#64748b;text-align:center;padding:20px;">載入雲端清單中...</div>';
+    try {
+      const resp = await callGasApi({ action: 'listDrafts', query: q });
+      if (!resp || !resp.ok) {
+        listEl.innerHTML = `<div style="color:#dc2626;padding:16px;">${escapeHtml((resp && resp.message) || '讀取失敗')}</div>`;
+        return;
+      }
+      linksEl.innerHTML =
+        (resp.spreadsheetUrl ? `<a href="${escapeHtml(resp.spreadsheetUrl)}" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:600;">📊 開啟客戶總表 (Sheets)</a>` : '') +
+        (resp.pdfFolderUrl ? `<a href="${escapeHtml(resp.pdfFolderUrl)}" target="_blank" rel="noopener" style="color:#0f766e;font-weight:600;">📁 開啟 PDF 存檔資料夾 (Drive)</a>` : '');
+      const items = resp.items || [];
+      if (!items.length) {
+        listEl.innerHTML = '<div style="color:#64748b;text-align:center;padding:20px;">目前沒有符合條件的雲端紀錄</div>';
+        return;
+      }
+      listEl.innerHTML = items.map(it => {
+        const title = it.displayName || it.phone || it.recordId;
+        const isPdf = it.status.indexOf('已產PDF') !== -1;
+        return `
+          <div class="cloud-draft-item">
+            <div class="cloud-draft-top">
+              <div class="cloud-draft-title">
+                ${escapeHtml(title)}
+                <span class="cloud-tag ver">v${it.version}</span>
+                <span class="cloud-tag ${isPdf ? 'pdf' : 'draft'}">${escapeHtml(it.status)}</span>
+              </div>
+              <span style="font-size:11px;color:#64748b;">${escapeHtml(it.updatedAt)}</span>
+            </div>
+            <div class="cloud-draft-meta">
+              電話：${escapeHtml(it.phone || '—')} ｜ 業務：${escapeHtml(it.sales || '—')} ｜ 車款：${escapeHtml(it.carModels || it.planModels || '—')}<br>
+              更新裝置：${escapeHtml(it.updatedBy || '—')} ｜ 附件：${escapeHtml(it.attachments || '無')} ｜ ID：${escapeHtml(it.recordId)}
+            </div>
+            <div class="cloud-draft-actions">
+              <button type="button" class="m-btn primary" style="padding:4px 10px;font-size:12px;" data-load-rec="${escapeHtml(it.recordId)}">載入編輯</button>
+              ${it.pdfUrl ? `<a href="${escapeHtml(it.pdfUrl)}" target="_blank" rel="noopener" class="m-btn" style="padding:4px 10px;font-size:12px;text-decoration:none;">開啟 PDF</a>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      listEl.querySelectorAll('[data-load-rec]').forEach(btn => {
+        btn.addEventListener('click', () => loadCloudDraftById(btn.dataset.loadRec));
+      });
+    } catch (err) {
+      listEl.innerHTML = `<div style="color:#dc2626;padding:16px;">${escapeHtml(err && err.message ? err.message : String(err))}</div>`;
+    }
+  }
+
+  async function loadCloudDraftById(recordId) {
+    if (cloudMeta.dirty) {
+      if (!confirm('目前畫面有尚未上傳雲端的修改，載入雲端草稿將會取代目前內容。確定要繼續嗎？')) return;
+    } else if (!confirm('確定要載入此筆雲端草稿到畫面進行編輯嗎？')) {
+      return;
+    }
+    showBusy('正在下載雲端草稿...');
+    try {
+      const resp = await callGasApi({ action: 'getDraft', recordId });
+      hideBusy();
+      if (!resp || !resp.ok || !resp.payload) {
+        alert((resp && resp.message) || '載入草稿失敗');
+        return;
+      }
+      applyFormPayload(resp.payload, { clearFirst: true });
+      cloudMeta = {
+        recordId: resp.recordId,
+        version: resp.version,
+        displayName: resp.displayName || '',
+        updatedAt: resp.updatedAt || '',
+        updatedBy: resp.updatedBy || '',
+        dirty: false,
+        pdfFileName: resp.pdfFileName || '',
+        pdfUrl: resp.pdfUrl || ''
+      };
+      saveAll();
+      updateCloudPill();
+      cloudListModal.classList.remove('open');
+      setStatus(`已載入 ${resp.displayName || resp.recordId} (v${resp.version})`);
+    } catch (err) {
+      hideBusy();
+      alert('下載失敗：' + (err && err.message ? err.message : err));
+    }
+  }
+
+  function openCloudSettingsModal() {
+    document.getElementById('cfgGasUrl').value = cloudCfg.gasUrl || '';
+    document.getElementById('cfgToken').value = cloudCfg.token || '';
+    document.getElementById('cfgDeviceName').value = cloudCfg.deviceName || '';
+    document.getElementById('cfgTestResult').textContent = '';
+    cloudSettingsModal.classList.add('open');
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* 綁定雲端按鈕與彈窗事件 */
+  document.getElementById('btnCloudSave').addEventListener('click', () => openCloudSaveModal('draft'));
+  document.getElementById('btnCloudPdf').addEventListener('click', () => openCloudSaveModal('pdf'));
+  document.getElementById('btnCloudList').addEventListener('click', () => {
+    if (!cloudCfg.gasUrl) { openCloudSettingsModal(); return; }
+    cloudListModal.classList.add('open');
+    refreshCloudDraftList();
+  });
+  document.getElementById('btnCloudCfg').addEventListener('click', openCloudSettingsModal);
+
+  document.getElementById('cloudSaveClose').addEventListener('click', () => cloudSaveModal.classList.remove('open'));
+  document.getElementById('cloudSaveCancel').addEventListener('click', () => cloudSaveModal.classList.remove('open'));
+  document.getElementById('cloudSaveConfirm').addEventListener('click', () => {
+    const displayName = document.getElementById('cloudDisplayName').value.trim();
+    const pdfFileName = document.getElementById('cloudPdfFileName').value.trim();
+    cloudSaveModal.classList.remove('open');
+    executeCloudSave({ mode: pendingCloudSaveMode, displayName, pdfFileName });
+  });
+
+  document.getElementById('cloudListClose').addEventListener('click', () => cloudListModal.classList.remove('open'));
+  document.getElementById('cloudListRefresh').addEventListener('click', refreshCloudDraftList);
+  document.getElementById('cloudSearchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') refreshCloudDraftList();
+  });
+
+  document.getElementById('cloudConflictClose').addEventListener('click', () => cloudConflictModal.classList.remove('open'));
+  document.getElementById('btnConflictSaveCopy').addEventListener('click', () => {
+    if (!pendingConflictCtx) return;
+    const ctx = pendingConflictCtx;
+    pendingConflictCtx = null;
+    cloudConflictModal.classList.remove('open');
+    executeCloudSave({
+      mode: ctx.mode, displayName: ctx.displayName, pdfFileName: ctx.pdfFileName,
+      pdfBase64: ctx.pdfBase64, localPayload: ctx.localPayload, saveAsCopy: true
+    });
+  });
+  document.getElementById('btnConflictLoadServer').addEventListener('click', () => {
+    if (!pendingConflictCtx) return;
+    const sr = pendingConflictCtx.serverResp;
+    pendingConflictCtx = null;
+    cloudConflictModal.classList.remove('open');
+    if (sr && sr.serverPayload) {
+      applyFormPayload(sr.serverPayload, { clearFirst: true });
+      cloudMeta = {
+        recordId: sr.recordId || cloudMeta.recordId,
+        version: sr.serverVersion,
+        displayName: sr.serverDisplayName || '',
+        updatedAt: sr.serverUpdatedAt || '',
+        updatedBy: sr.serverUpdatedBy || '',
+        dirty: false,
+        pdfFileName: sr.serverPdfFileName || '',
+        pdfUrl: sr.serverPdfUrl || ''
+      };
+      saveAll();
+      updateCloudPill();
+      setStatus(`已載入雲端最新版 (v${sr.serverVersion})`);
+    } else {
+      alert('找不到雲端草稿內容，請改用「另存為新草稿」保留本機修改。');
+    }
+  });
+  document.getElementById('btnConflictForce').addEventListener('click', () => {
+    if (!pendingConflictCtx) return;
+    if (!confirm('確定要強制以目前平板的內容覆蓋雲端最新版本嗎？
+（系統會先自動把雲端舊版複製到「衝突備份」資料夾，不會遺失。）')) return;
+    const ctx = pendingConflictCtx;
+    pendingConflictCtx = null;
+    cloudConflictModal.classList.remove('open');
+    executeCloudSave({
+      mode: ctx.mode, displayName: ctx.displayName, pdfFileName: ctx.pdfFileName,
+      pdfBase64: ctx.pdfBase64, localPayload: ctx.localPayload, forceOverwrite: true
+    });
+  });
+
+  document.getElementById('cloudCfgClose').addEventListener('click', () => cloudSettingsModal.classList.remove('open'));
+  document.getElementById('btnCfgCancel').addEventListener('click', () => cloudSettingsModal.classList.remove('open'));
+  document.getElementById('btnCfgSave').addEventListener('click', () => {
+    cloudCfg.gasUrl = document.getElementById('cfgGasUrl').value.trim();
+    cloudCfg.token = document.getElementById('cfgToken').value.trim();
+    cloudCfg.deviceName = document.getElementById('cfgDeviceName').value.trim() || ('平板-' + cloudCfg.deviceId.slice(-4));
+    saveCloudConfig(cloudCfg);
+    updateCloudPill();
+    cloudSettingsModal.classList.remove('open');
+    setStatus('已儲存雲端設定');
+  });
+  document.getElementById('btnCfgTest').addEventListener('click', async () => {
+    const out = document.getElementById('cfgTestResult');
+    const tempCfg = {
+      gasUrl: document.getElementById('cfgGasUrl').value.trim(),
+      token: document.getElementById('cfgToken').value.trim(),
+      deviceName: document.getElementById('cfgDeviceName').value.trim() || cloudCfg.deviceName
+    };
+    if (!tempCfg.gasUrl) { out.style.color = '#dc2626'; out.textContent = '請先輸入 /exec 網址'; return; }
+    out.style.color = '#475569';
+    out.textContent = '連線測試中...';
+    const prev = Object.assign({}, cloudCfg);
+    cloudCfg.gasUrl = tempCfg.gasUrl;
+    cloudCfg.token = tempCfg.token;
+    cloudCfg.deviceName = tempCfg.deviceName;
+    try {
+      const resp = await callGasApi({ action: 'ping' });
+      if (resp && resp.ok) {
+        out.style.color = '#15803d';
+        out.textContent = `✅ 連線成功！（${resp.time || ''}）記得按「儲存設定」。`;
+      } else {
+        out.style.color = '#dc2626';
+        out.textContent = `❌ ${(resp && resp.message) || '連線失敗'}`;
+      }
+    } catch (err) {
+      out.style.color = '#dc2626';
+      out.textContent = `❌ ${err && err.message ? err.message : err}`;
+    } finally {
+      cloudCfg = prev;
+    }
   });
 
   syncToolbarOffset();
   zoomFit();
   loadAll();
+  updateCloudPill();
 })();
 </script>
 
